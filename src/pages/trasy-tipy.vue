@@ -71,6 +71,7 @@ import vysadek14Image from "@/assets/vysadky/14-houbyjesenik.jpg";
 import vysadek15Image from "@/assets/vysadky/15-padesátka2026.jpg";
 import vysadek16Image from "@/assets/vysadky/16-zlatehory.jpg";
 import vysadek17Image from "@/assets/vysadky/17-lacnov.jpg";
+import vysadek18Image from "@/assets/vysadky/18-prosicka.jpg";
 import HelpDialog from "@/components/HelpDialog.vue";
 import HerbCard from "@/components/HerbCard.vue";
 
@@ -1048,6 +1049,64 @@ export default {
             description: 'Spousta skal a výhledů \n '
           },],
           mapyLink: 'https://mapy.com/s/ketoludula',
+        },
+        {
+          id: 1,
+          image: vysadek18Image,
+          title: 'Přes Prosíčka na Štarkov ❄️',
+          fullTitle: 'Prosíčka, Smutná skála a Štarkov',
+          country: 'fi fi-cz',
+          location: 'Česká Republika / Vysočina',
+          description: 'Na dvoudenní zimní výsadek do Žďárských vrchů jsme vyrazili z obce Javorek čerstvě zasněženou krajinou. Vidina skalních vyhlídek, první pořádně mrazivé noci v hamakách i zříceniny hradu na Štarkově nás přivítala deseti centimetry prašanu a stoupáním na Prosíčka. Trasa plná skal, zasněžených smrkových lesů a tichých míst bez jediné stopy prověřila naši fyzickou kondici i zimní výbavu. \n',
+          basicInformation: '<strong>Počasí na výsadku</strong> <br>' +
+              'Sobota nás přivítala zataženou oblohou a drobným sněžením, přestože předpověď slibovala polojasno. Na zemi leželo zhruba 10 cm čerstvého sněhu a na noc hlásili kolem −10 °C – deset centimetrů sněhu a deset pod nulou, náhoda? Skutečnost předpověď ještě překonala a ráno teploměr ukazoval −10,6 °C. Byl to náš první zimní výsadek této sezóny a hned jsme ho vzali zostra. Neděle se nám odměnila modrou oblohou, východem slunce nad zasněženou krajinou a super výhledy do všech stran, jen při ranním balení se ukázal nepříjemný vítr.\n',
+
+          fullInformation: [
+            {
+              title: 'Skály, Broučci a první stopy ve sněhu',
+              description: 'Tato trasa nabízí nádhernou kombinaci skalních útvarů, malebného Jimramova a tichých zimních lesů. Hned po startu v Javorku nás cesta vedla na Prosíčka, kde na vrcholu stojí skála s křížem a jedním z nejhezčích výhledů v okolí. Odtud jsme poprvé zahlédli i kopec, na kterém jsme měli večer spát. Po sestupu jsme prošli Jimramovem, kde na zdi parkuje brouk – pocta Janu Karafiátovi, autorovi Broučků, který se tu narodil. U studánky v Hoře jsme byli první, kdo ten den šlapal po žluté, a celou cestu jsme razili stopu v neporušeném sněhu. Den zakončila Smutná skála, která svému jménu dostála, a za tmy s čelovkami výstup na Pavlův kopec. Druhý den nás čekal výšlap na Štarkov se zbytky hradu a skalními útvary, kde se o skálu opírá unavený strom.\n' +
+                  '<br><br><strong>Po cestě jsme míjeli:</strong> <br>',
+              points: [
+                '<b>Javorek – start trasy a dřevěná socha „kluka a holky“</b>',
+                '<b>Vrchol Prosíčka (748 m n. m.) – Přírodní památka Prosíčka</b>',
+                '<b>Skála Prosíčka (732 m n. m.) – skalní vyhlídka s křížem a výhledem do kraje</b>',
+                '<b>Jimramov – brouk na zdi na počest Jana Karafiáta a strašidelná ulice (tu necháváme objevit vám)</b>',
+                '<b>Studánka v Hoře (558 m n. m.) – studánka přímo na žluté turistické značce</b>',
+                '<b>Smutná skála (637 m n. m.) – skála se smutným výhledem, jak název napovídá</b>',
+                '<b>Pavlův kopec (714 m n. m.) – místo našeho bivaku s výhledem do tří stran</b>',
+                '<b>Štarkov (679 m n. m.) – Přírodní památka Štarkov se zříceninou hradu a skalní branou</b>',
+                '<b>Rozcestí pod Štarkovem – konec našeho víkendového výsadku</b>',
+
+              ],
+              footer: 'Míst se skalním duchem i zimní atmosférou je na tomto okruhu víc, než by člověk ve Žďárských vrších čekal.'
+            },
+            {
+              title: 'Výzvy na trase a stoupání ve sněhu',
+              description: 'Zimní trasa nedala nic zadarmo. Hned první den prověřila naši kondici váha batohů (14,5 kg u Nikči a 19,5 kg u Defa) v kombinaci s hlubším sněhem, ve kterém se šlape výrazně hůř. Po žluté jsme stoupali v nedotčeném sněhu až na Smutnou skálu a závěr dne jsme šli za tmy s čelovkami. Druhý den nás čekalo stoupání na Štarkov a hlavně sestup k rozcestí pod ním, který byl na zasněžených kamenech náročnější než samotný výstup – zvlášť bez nesmeků, které zůstaly v batohu. Na nádvoří hradu jsme se tentokrát nedostali: přístup podloubím vypadal zavalený a cesta přes hradby byla ve sněhu příliš krkolomná, takže skalní brána počká na příště. Shodli jsme se, že v zimě s plnými batohy je zhruba 10 km denně ideální maximum.\n'
+            },
+            {
+              title: 'Jelítka na sněhu a paní ovečka',
+              description: 'Po setmění a pověšení hamak jsme roztopili benzínový vařič, který je v mrazech kolem −10 °C podle nás nejspolehlivější volba. K večeři byla jelítka „na sněhu“, do poslední chvíle schovaná pod jeho vrstvou, s chlebem. Celým výsadkem nás provázel horký čaj z termosek a na cestu ovesné kokosové sušenky, které mají v zimě jednu velkou výhodu – nezmrznou. Hlavní novinkou výbavy ale byla „paní ovečka“, kus ovčí kůže. Nikča ji večer použila na sedátko, protože jí zespodu i přes péřovou sukni vždycky táhne chlad, a v noci si ji dala do hamaky k zádům. Výsledek? Žádné studění a ráno nadšený verdikt: máme spoustu moderních technologií a vychytávek, ale občas stačí prostě kus přírody. Jedinou nevýhodou je velikost, i když se dá překvapivě dobře zmuchlat a je lehká. K pohodlné noci přispěly i vyhřívané ponožky na nejnižší stupeň a láhev s vodou nahřátou od ohně.'
+            },
+            {
+              title: 'Shrnutí',
+              description: 'Tento zimní výsadek přes Prosíčka na Štarkov je skvělou volbou pro každého, kdo hledá kratší, ale atmosférickou trasu se skalními vyhlídkami, zasněženými lesy a kouskem historie. Nabízí výhledy ze skály s křížem, procházku malebným Jimramovem, zříceninu hradu na Štarkově i neopakovatelné ráno v hamace s východem slunce nad Vysočinou. A pokud chcete vidět, jak to tu vypadá v létě, mrkněte na Defovo video z této oblasti natočené před šesti lety.'
+            }
+          ],
+          chips: [
+            { icon: 'mdi-walk', type: 'vzdalenost', text: '20,17 km' },
+            { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'Střední' },
+            { icon: 'mdi-arrow-top-right', type: 'nastoupano', text: '883 m' },
+            { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '748 m n.m.' },
+            { icon: 'mdi-elevation-decline', type: 'nejnizsi-bod', text: '490 m n.m.' },
+          ],
+          videoSectionTitle: 'Video z výsadku',
+          videoLinks: [ {
+            href: 'https://www.youtube.com/watch?v=aMJjSYGSCoU',
+            title: 'Zimní výsadek přes Prosíčka na Štarkov ❄️',
+            description: 'Skály, mráz −10,6 °C a noc v hamakách \n '
+          },],
+          mapyLink: 'https://mapy.com/s/nejolatefo',
         },
       ]
     }

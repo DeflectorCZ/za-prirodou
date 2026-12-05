@@ -205,7 +205,7 @@ export default {
               description: '',
               href: 'https://go.dognet.com/?chid=ZbbXaOiD&url=https%3A%2F%2Fwww.bushcraftshop.cz%2Fnuz-morakniv-2000%2F',
             },
-            
+
           ]
         },
         {

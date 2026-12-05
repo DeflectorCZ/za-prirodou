@@ -140,6 +140,12 @@ export default {
               href: 'https://bit.ly/4nueUMP',
             },
             {
+              id: 12,
+              title: 'Batoh Wisport Reindeer 75 l',
+              description: '',
+              href: 'https://mltry.eu/hVrTC',
+            },
+            {
               id: 2,
               title: 'Sedátko skládací JUBÖ Bushcraft Seat Pad - Olive',
               description: '',
@@ -199,12 +205,7 @@ export default {
               description: '',
               href: 'https://go.dognet.com/?chid=ZbbXaOiD&url=https%3A%2F%2Fwww.bushcraftshop.cz%2Fnuz-morakniv-2000%2F',
             },
-            {
-              id: 12,
-              title: 'Batoh Wisport Reindeer 75 l',
-              description: '',
-              href: 'https://mltry.eu/hVrTC',
-            },
+            
           ]
         },
         {

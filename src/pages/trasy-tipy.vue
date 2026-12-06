@@ -22,7 +22,7 @@
 
     <v-row justify="center">
       <v-col
-          v-for="item in items"
+          v-for="item in sortedItems"
           :key="item.id"
           cols="12"
           md="6"
@@ -73,16 +73,17 @@ import vysadek16Image from "@/assets/vysadky/16-zlatehory.jpg";
 import vysadek17Image from "@/assets/vysadky/17-lacnov.jpg";
 import vysadek18Image from "@/assets/vysadky/18-prosicka.jpg";
 import HelpDialog from "@/components/HelpDialog.vue";
-import HerbCard from "@/components/HerbCard.vue";
 
 export default {
   components: {
-    HerbCard,
     HelpDialog,
     TrekCard,
-  }, data () {
+  },
+  data () {
     return {
       helpDialog: false,
+      // Nové výsadky přidávej na KONEC pole s dalším číslem id (19, 20, ...).
+      // Na webu se díky sortedItems zobrazí nahoře.
       items: [
         {
           id: 1,
@@ -142,7 +143,7 @@ export default {
           }],
         },
         {
-          id: 1,
+          id: 2,
           image: vysadek02Image,
           title: 'Čundr po Hostýnských vrších',
           fullTitle: 'Čundr po Hostýnských vrších - dvoudenní dobrodružství plné výhledů, větru a pohody',
@@ -157,8 +158,8 @@ export default {
             },
             {
               title: 'Druhý den',
-              description: 'Kousek od Zikmundovy skály jsme našli ideální místo na přespání. Natáhli jsme hamaky, rozdělali vaření a dopřáli si výborné jelítka, která v té zimě chutnala snad ještě líp než obvykle. ' +
-                  'Ticho, hvězdy a jen občasné zapraskání větví – zimní noc v lese má svoje kouzlo.'
+              description: 'Ráno jsme odstartovali sladkou snídaní, která nám dodala energii na cestu zpět. Prošli jsme nádherným úsekem zvaným Skaliska na vrchu Sochová, kde nás okouzlilo kamenné schodiště. ' +
+                  'Druhý den se nesl v klidnějším tempu – plný pohody, přírody a krásných výhledů.'
             },
             {
               title: 'Závěrem',
@@ -169,7 +170,7 @@ export default {
             { icon: 'mdi-walk', type: 'vzdalenost', text: '20,6 km' },
             { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'Střední' },
             { icon: 'mdi-arrow-top-right', type: 'nastoupano', text: '1152 m' },
-            { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '599 n.m.' },
+            { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '599 m n.m.' },
             { icon: 'mdi-elevation-decline', type: 'nejnizsi-bod', text: '386 m n.m.' },
           ],
           videoSectionTitle: 'Videa z výsadku',
@@ -180,7 +181,7 @@ export default {
               description: 'Vyrazili jsme do Hostýnských vrchů a vyšlápli si na Kelčský Javorník – vítr nám dal zabrat, ale výhledy stály za to. Nastoupali jsme téměř 900 výškových metrů a po návratu si dopřáli zaslouženou odměnu. Byl to skvělý den plný pohybu, přírody a dobrého jídla!'
             },
             {
-              href:'https://www.youtube.com/watch?v=i8K-x7m6EPc',
+              href: 'https://www.youtube.com/watch?v=i8K-x7m6EPc',
               title: 'Hostýnské vrchy - druhá část',
               description: 'Druhý den v Hostýnských vrších - ráno jsme odstartovali sladkou snídaní, která nám dodala energii na cestu zpět. Prošli jsme nádherným úsekem zvaným Skaliska na vrchu Sochová, kde nás okouzlilo kamenné schodiště. Den plný pohody, přírody a krásných výhledů.'
             }
@@ -188,7 +189,7 @@ export default {
           mapyLink: 'https://mapy.com/s/perafocebe',
         },
         {
-          id: 1,
+          id: 3,
           image: vysadek03Image,
           title: 'Dva dny na hřebenech Jeseníků',
           fullTitle: 'Dva dny na hřebenech Jeseníků: Vozka, Keprník a Kamenné okno',
@@ -220,7 +221,7 @@ export default {
             { icon: 'mdi-walk', type: 'vzdalenost', text: '21,6 km' },
             { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'Střední' },
             { icon: 'mdi-arrow-top-right', type: 'nastoupano', text: '1077 m' },
-            { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '1427 n.m.' },
+            { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '1427 m n.m.' },
             { icon: 'mdi-elevation-decline', type: 'nejnizsi-bod', text: '643 m n.m.' },
           ],
           videoSectionTitle: 'Video z výsadku',
@@ -234,7 +235,7 @@ export default {
           mapyLink: 'https://mapy.com/s/daferehevo',
         },
         {
-          id: 1,
+          id: 4,
           image: vysadek04Image,
           title: 'Přes Medvědí vrch',
           fullTitle: 'Dvoudenní zasněžený vandr po Jesenících',
@@ -243,7 +244,7 @@ export default {
           description: 'Víkend v Jeseníkách jak z pohádky.\n' +
               'Déšť vystřídalo tiché sněžení a krajina kolem Medvědího vrchu se během chvíle proměnila v zimní kouzlo. Výhledů moc nebylo, ale ta atmosféra stála za každý krok. ❄️🌲\n',
           basicInformation: '<strong>Počasí na výsadku</strong> <br>' +
-              'Přes den příjemných kolem 0 °C, v noci trošku kleslo na –0,6 °C a tato teplota se držela přes i přes druhý den. První den nepočítám, to nám v nižších polohách pršelo, ale jakmile jsme se vyhoupli o trošku výše, tak začalo to pravé zimní počasí se sněžením, které zůstalo až po sestoupání zpět k autu, kde začalo opět poprchat.\n',
+              'Přes den příjemných kolem 0 °C, v noci trošku kleslo na –0,6 °C a tato teplota se držela i přes druhý den. První den nepočítám, to nám v nižších polohách pršelo, ale jakmile jsme se vyhoupli o trošku výše, tak začalo to pravé zimní počasí se sněžením, které zůstalo až po sestoupání zpět k autu, kde začalo opět poprchat.\n',
 
           fullInformation: [
             {
@@ -290,11 +291,11 @@ export default {
             title: 'Putování Jeseníky',
             description: 'Dvoudenní zimní čundr kolem Medvědího vrchu nás provedl zříceninou, skalami, vlčími stopami a hustou mlhou, která zakryla všechny výhledy. Přespali jsme u Janových skal, kde Nikča pod převisem uvařila své legendární curry, a cestou jsme objevili i tajnou vyhlídku u Pytláka – i když opět bez výhledu. Přes 16 kilometrů v dešti, sněhu a tichém sněžení nabídlo syrové, ale krásné zimní dobrodružství ;-) '
           }
-         ],
+          ],
           mapyLink: 'https://mapy.com/s/kelanunolo',
         },
         {
-          id: 1,
+          id: 5,
           image: vysadek05Image,
           title: 'Trek přes Malé Karpaty',
           fullTitle: 'Dvoudenní trek přes Malé Karpaty',
@@ -314,9 +315,8 @@ export default {
                 '<b>NPR Záruby</b>',
                 '<b>Přírodní památka Čertov žľab</b>',
                 '<b>NPR Hlboča</b>',
-                '<b>Vrchol Zároby (767 m)</b>',
+                '<b>Vrchol Záruby (767 m)</b>',
                 '<b>Zřícenina Ostrý Kameň</b>',
-                
               ],
               footer: 'Určitě velmi zajímavá místa, která stojí za návštěvu.'
             },
@@ -347,11 +347,11 @@ export default {
             title: 'Výsadek Malé Karpaty',
             description: 'Vyrazili jsme na víkendový přechod Malých Karpat – od Čertova žlebu přes Molpír, Smolenice a Havraní skálu až po Záruby a Ostrý Kameň. Čekaly nás strmé výstupy, nádherné vyhlídky i klidný jarní les. Dva dny v divočině plné dobrodružství a atmosféry, kterou stojí za to zažít ;-) '
           }
-         ],
+          ],
           mapyLink: 'https://mapy.com/s/farorokepu',
         },
         {
-          id: 1,
+          id: 6,
           image: vysadek06Image,
           title: 'Česká Kanada s přespáním v bunkru',
           fullTitle: 'Dvoudenní trek Českou Kanadou',
@@ -373,7 +373,6 @@ export default {
                 '<b>Vrchol Skalka (681 m)</b>',
                 '<b>Filipovy kameny</b>',
                 '<b>Rozhledna U Jakuba</b>',
-
               ],
               footer: 'Míst, která stojí za návštěvu, je v této lokalitě nepřeberné množství.'
             },
@@ -410,7 +409,7 @@ export default {
           ],
         },
         {
-          id: 1,
+          id: 7,
           image: vysadek07Image,
           title: 'Vandr přes prameny Svratky a Sázavy až na Tisůvku',
           fullTitle: 'Dokonalé lesní Burgry ve Žďárákách',
@@ -426,13 +425,12 @@ export default {
               description: 'Žďárské vrchy jsou charakteristické svými osmistovkami a hlubokými lesy. Mezi nejzajímavější body naší trasy patřil Šindelný vrch a především Tisůvka. Právě Tisůvka je parádní kus skály, na který se dá vylézt a který nabízí moc hezký výhled do okolí. Samotné prameny řek mají každý svou specifickou atmosféru – ten Sázavský nás svou podobou oslovil o něco více.\n' +
                   '<br><br><strong>Po cestě jsme míjeli:</strong> <br>',
               points: [
-                '<b>Fryšavský kopec (803 m) s Patrizánským bunkrem</b>',
+                '<b>Fryšavský kopec (803 m) s Partizánským bunkrem</b>',
                 '<b>Pramen Svratky</b>',
                 '<b>NPR Žákova hora</b>',
                 '<b>Šindelný vrch (806 m)</b>',
                 '<b>Pramen Sázavy</b>',
                 '<b>Tisůvka (800 m)</b>',
-
               ],
               footer: 'Míst, která stojí za návštěvu, je v této lokalitě nepřeberné množství.'
             },
@@ -466,7 +464,7 @@ export default {
           mapyLink: 'https://mapy.com/s/luludahota',
         },
         {
-          id: 1,
+          id: 8,
           image: vysadek08Image,
           title: 'Súľovské skály',
           fullTitle: 'Svačina na vrcholu hradní věže',
@@ -489,7 +487,6 @@ export default {
                 '<b>Štefánikovu vyhlídku</b>',
                 '<b>Zříceninu Hričovského hradu</b>',
                 '<b>Množství nepojmenovaných vyhlídek po hřebeni</b>',
-
               ],
               footer: 'Míst, která stojí za návštěvu, je v této lokalitě nepřeberné množství.'
             },
@@ -523,7 +520,7 @@ export default {
           mapyLink: 'https://mapy.com/s/hupegafaho',
         },
         {
-          id: 1,
+          id: 9,
           image: vysadek09Image,
           title: 'Na nejvyšší vrchol Strážovských vrchů',
           fullTitle: 'Přes Sokolie a vodopády až na vrchol',
@@ -546,7 +543,6 @@ export default {
                 '<b>Skalní vyhlídku nad vodopádem</b>',
                 '<b>Pohádkovou horskou louku s výhledem na Tatry</b>',
                 '<b>Vrchol Strážov (1213 m)</b>',
-
               ],
               footer: 'Míst, která stojí za návštěvu, je v této lokalitě nepřeberné množství.'
             },
@@ -580,7 +576,7 @@ export default {
           mapyLink: 'https://mapy.com/s/karohaguka',
         },
         {
-          id: 1,
+          id: 10,
           image: vysadek10Image,
           title: 'Divoká Oslava v 38 °C ☀️',
           fullTitle: 'Do NPR Divoká Oslava za extrémním letním žárem',
@@ -605,7 +601,6 @@ export default {
                 '<b>Vyhlídku nad rozcestím Pod Pastýřkou (339 m n. m.)</b>',
                 '<b>Zříceninu hradu Lamberk (329 m n. m.)</b>',
                 '<b>Zříceninu Sedleckého hradu se třemi kříži (352 m n. m.)</b>',
-
               ],
               footer: 'Míst, která stojí za návštěvu, je v této lokalitě nepřeberné množství.'
             },
@@ -624,7 +619,7 @@ export default {
           ],
           chips: [
             { icon: 'mdi-walk', type: 'vzdalenost', text: '21,75 km' },
-            { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'lehká' },
+            { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'Lehká' },
             { icon: 'mdi-arrow-top-right', type: 'nastoupano', text: '536 m' },
             { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '440 m n.m.' },
             { icon: 'mdi-elevation-decline', type: 'nejnizsi-bod', text: '280 m n.m.' },
@@ -639,7 +634,7 @@ export default {
           mapyLink: 'https://mapy.com/s/harovapuda',
         },
         {
-          id: 1,
+          id: 11,
           image: vysadek11Image,
           title: 'Vizovická vrchovina',
           fullTitle: 'Spousta hezkých výhledů',
@@ -652,7 +647,7 @@ export default {
           fullInformation: [
             {
               title: 'Ticho, zpěv ptáků, slunce a výhledy do dálky',
-              description: 'SVizovická vrchovina je doslova přeplněná kouzelnými místy. Hned první den nás díky skvělé viditelnosti ohromila spousta dalekých výhledů. Mezi nejvýraznější body patřil vrchol Komonec, kde jsme zkontrolovali tamní lesní bar a trochu se odreagovali na houpačce. Skutečným klenotem trasy je však vrchol Bába s posezením a ukrytou šachovnicí. Na závěr dne nás pak nadchla návštěva nedalekého skalního útvaru Mlčačky.\n' +
+              description: 'Vizovická vrchovina je doslova přeplněná kouzelnými místy. Hned první den nás díky skvělé viditelnosti ohromila spousta dalekých výhledů. Mezi nejvýraznější body patřil vrchol Komonec, kde jsme zkontrolovali tamní lesní bar a trochu se odreagovali na houpačce. Skutečným klenotem trasy je však vrchol Bába s posezením a ukrytou šachovnicí. Na závěr dne nás pak nadchla návštěva nedalekého skalního útvaru Mlčačky.\n' +
                   '<br><br><strong>Po cestě jsme míjeli:</strong> <br>',
               points: [
                 '<b>Vrchol Komonec (672 m) s lesním barem a houpačkou</b>',
@@ -662,7 +657,6 @@ export default {
                 '<b>Lesní studánku Sojsínka (535 m)</b>',
                 '<b>Naučnou stezku Ekopark Starý Světlov</b>',
                 '<b>Minerální pramen Studánka Sirčena (374 m)</b>',
-
               ],
               footer: 'Míst, která stojí za návštěvu, je v této lokalitě nepřeberné množství.'
             },
@@ -696,13 +690,13 @@ export default {
           mapyLink: 'https://mapy.com/s/hevalacuvo',
         },
         {
-          id: 1,
+          id: 12,
           image: vysadek12Image,
           title: 'Adrenalinový den v Tatrách 🏔️',
           fullTitle: 'Polévka na „Téryho chatě“, plesa a řetězy',
           country: 'fi fi-sk',
           location: 'Slovenská Republika / Vysoké Tatry',
-          description: 'Na náročný celodenní výsadek do samého srdce Vysokých Tater jsme vyrazili ze Starého Smokovce. Vidina monumentálních žulových štítů, průzračných ledovcových ples a adrenalinového přechodu obávaného sedla nás přivítala v plném horském proudu. Ikonická trasa přes dve skalní doliny prověřila naši fyzickou kondici i připravenost na strmá stoupání na řetězech. \n',
+          description: 'Na náročný celodenní výsadek do samého srdce Vysokých Tater jsme vyrazili ze Starého Smokovce. Vidina monumentálních žulových štítů, průzračných ledovcových ples a adrenalinového přechodu obávaného sedla nás přivítala v plném horském proudu. Ikonická trasa přes dvě skalní doliny prověřila naši fyzickou kondici i připravenost na strmá stoupání na řetězech. \n',
           basicInformation: '<strong>Počasí na výsadku</strong> <br>' +
               'Celým dnem nás provázelo střídavé horské počasí s polojasnou oblohou a příjemnou viditelností, i když se neobvykle často hlásil o slovo vítr. Zatímco dole v údolí se teplota pohybovala kolem příjemných 16 stupňů, nahoře na hřebenech a v sedle klesala až k 6 stupňům. Sem tam nás sice potkala drobná přeháňka a vítr byl na otevřených úsecích neúprosný, ale celkově nám Tatry ukázaly svou přívětivou tvář bez větších bouřkových komplikací.\n',
 
@@ -726,7 +720,6 @@ export default {
                 '<b>Starolesnianské pleso (1 988 m n. m.)</b>',
                 '<b>Vyšné Sesterské pleso (1 974 m n. m.)</b>',
                 '<b>Zbojnickou chatu (1 960 m n. m.)</b>',
-
               ],
               footer: 'Míst s dechberoucími výhledy je na tomto okruhu nespočet.'
             },
@@ -740,7 +733,7 @@ export default {
             },
             {
               title: 'Shrnutí',
-              description: 'Vysokohorský výsadek na Priečne sedlo přes Téryho a Zbojnickou chatu byl nabitý zážitky od prvního do posledního metru. Je to trasa pro zkušenější turisty, kteří se nebojí náročných profílů, expozice na řetězech a pořádné porce nastoupaných výškových metrů. Přestože vás prověří studený horský vítr a náročný kamenitý terén, odměna v podobě divokých vodopádů, horských ples a neopakovatelných výhledů z hřebenů Tater za každou kapku potu rozhodně stojí. Tato klasika zůstává jedním z nejkrásnějších a nejrozmanitějších okruhů, které lze ve Vysokých Tatrách absolvovat.'
+              description: 'Vysokohorský výsadek na Priečne sedlo přes Téryho a Zbojnickou chatu byl nabitý zážitky od prvního do posledního metru. Je to trasa pro zkušenější turisty, kteří se nebojí náročných profilů, expozice na řetězech a pořádné porce nastoupaných výškových metrů. Přestože vás prověří studený horský vítr a náročný kamenitý terén, odměna v podobě divokých vodopádů, horských ples a neopakovatelných výhledů z hřebenů Tater za každou kapku potu rozhodně stojí. Tato klasika zůstává jedním z nejkrásnějších a nejrozmanitějších okruhů, které lze ve Vysokých Tatrách absolvovat.'
             }
           ],
           chips: [
@@ -760,13 +753,13 @@ export default {
           mapyLink: 'https://mapy.com/s/cucahumaho',
         },
         {
-          id: 1,
+          id: 13,
           image: vysadek13Image,
           title: 'Ikonický vrchol Tater - Kriváň 🏔️',
           fullTitle: 'Přípitek na vrcholu',
           country: 'fi fi-sk',
           location: 'Slovenská Republika / Vysoké Tatry',
-          description: 'Na celodenní vysokohorský výsadek k jednoznačnému symbolu Vysopkých Tater jsme vyrazili kousek od rozcestí Jambrichovo. Vidina dobytí jednoho z nejvyšších a nejvýraznějších vrcholů Vysokých Tater nás přivítala v plném horském proudu. Ikonická trasa přes mírně zarostlé chodníky, horská plesa a strmý kamenitý žlab prověřila naši fyzickou kondici i odhodlání při závěrečném stoupání. \n',
+          description: 'Na celodenní vysokohorský výsadek k jednoznačnému symbolu Vysokých Tater jsme vyrazili kousek od rozcestí Jambrichovo. Vidina dobytí jednoho z nejvyšších a nejvýraznějších vrcholů Vysokých Tater nás přivítala v plném horském proudu. Ikonická trasa přes mírně zarostlé chodníky, horská plesa a strmý kamenitý žlab prověřila naši fyzickou kondici i odhodlání při závěrečném stoupání. \n',
           basicInformation: '<strong>Počasí na výsadku</strong> <br>' +
               'Tento den nabídnul vůbec nejteplejší počasí z celého týdne. Teploty v údolí šplhaly vysoko nad průměr a provázelo nás polojasno, což si vyžádalo poctivý pitný režim. Na hřebenech a samotném vrcholu Kriváně se k tomu přidal poměrně silný a chladný vítr. Předpovídané bouřky s krupobitím se nám naštěstí vyhnuly, a tak jsme celý náročný výstup zvládli za sucha a bez komplikací.\n',
 
@@ -784,7 +777,6 @@ export default {
                 '<b>Malý Kriváň (2 334 m n. m.)</b>',
                 '<b>Kriváň (2 494 m n. m.) – vrcholový přípitek a oběd</b>',
                 '<b>Rázcestie Jambrichovo (1 215 m n. m.)</b>',
-
               ],
               footer: 'Míst s dechberoucími výhledy je na tomto okruhu nespočet.'
             },
@@ -817,13 +809,13 @@ export default {
           mapyLink: 'https://mapy.com/s/juhugoranu',
         },
         {
-          id: 1,
+          id: 14,
           image: vysadek14Image,
           title: 'Ticho, skály a plné kapsy hub 🌲',
           fullTitle: 'Podzimní výsadek do Jeseníků 🍁',
           country: 'fi fi-cz',
           location: 'Česká Republika / Hrubý Jeseník',
-          description: 'Na dvodenní jesenický výsadek po méně známé a lidmi nezaplněné hřebenovce jsme vyrazili přímo z Vrbna pod Pradědem. Vidina objevování skalnatých vrcholů, sběru hub i bivaku na jednom z nejhezčích výhledových míst nás přivítala hned na startu prvním pořádně ostrým stoupáním. Ikonická trasa plná kamenných útvarů, rozlehlých borůvčat a lesních chodníků prověřila naši fyzickou kondici i houbařské štěstí. \n',
+          description: 'Na dvoudenní jesenický výsadek po méně známé a lidmi nezaplněné hřebenovce jsme vyrazili přímo z Vrbna pod Pradědem. Vidina objevování skalnatých vrcholů, sběru hub i bivaku na jednom z nejhezčích výhledových míst nás přivítala hned na startu prvním pořádně ostrým stoupáním. Ikonická trasa plná kamenných útvarů, rozlehlých borůvčat a lesních chodníků prověřila naši fyzickou kondici i houbařské štěstí. \n',
           basicInformation: '<strong>Počasí na výsadku</strong> <br>' +
               'Akce nás přivítala příjemným podzimním počasím s polojasnou oblohou a teplotami kolem 17 °C, které v noci klesly k hranici 10 °C. Až na pár drobných výjimek panovalo večer i během noci absolutní bezvětří a dokonalé horské ticho. Přestože probíhala jelení říje, noc pod hvězdami proběhla v úplném klidu, ale bohužel bez jediného zatroubení.\n',
 
@@ -842,13 +834,12 @@ export default {
                 '<b>Rolandův kámen (937 m n. m.)</b>',
                 '<b>Přístřešek Franze Ludwiga (782 m n. m.) – zápis do návštěvní knihy</b>',
                 '<b>Ludvíkovské skalní město (670 m n. m.)</b>',
-
               ],
               footer: 'Míst s dechberoucími výhledy je na tomto okruhu nespočet.'
             },
             {
               title: 'Výzvy na trase a hřebenové stoupání',
-              description: 'Dvoudenní okruh s parametry 22 km a 1 068 metry převýšení nedal nic zadarmo. Hned na začátku nás prověřil prudký stup na Zámeckou horu a po překonání Pytláckých kamenů nás čekal krátký, ale velmi intenzivní výšvih z odchytové Sedlové chaty k vrcholu Lyra. Hledání ideálního místa na bivak i navigování po neznámých skalních odbočkách vyžadovalo soustředění, ale odměna v podobě večerního klidu za to rozhodně stála.\n'
+              description: 'Dvoudenní okruh s parametry 22 km a 1 068 metry převýšení nedal nic zadarmo. Hned na začátku nás prověřil prudký výstup na Zámeckou horu a po překonání Pytláckých kamenů nás čekal krátký, ale velmi intenzivní výšvih z odchytové Sedlové chaty k vrcholu Lyra. Hledání ideálního místa na bivak i navigování po neznámých skalních odbočkách vyžadovalo soustředění, ale odměna v podobě večerního klidu za to rozhodně stála.\n'
             },
             {
               title: 'Smaženice u hamak a vánočka na vyhlídce',
@@ -875,7 +866,7 @@ export default {
           mapyLink: 'https://mapy.com/s/gagabuhoba',
         },
         {
-          id: 1,
+          id: 15,
           image: vysadek15Image,
           title: 'Podzimní výšlap Moravským krasem 💪',
           fullTitle: '50 km, jeskyně, houbařský úlovek a lesní bar 🍁',
@@ -900,13 +891,12 @@ export default {
                 '<b>Větrný mlýn Rudice (514 m n. m.) & Studánka Klostermannova (527 m n. m.)</b>',
                 '<b>Jeskyně Kostelík (329 m n. m.), Býčí skála (322 m n. m.) a Jeskyně Jáchymka (316 m n. m.)</b>',
                 '<b>Lesní bar U poustevníka Jáchyma (291 m n. m.) & Stará huť u Adamova (285 m n. m.)</b>',
-
               ],
               footer: 'Míst s neopakovatelnou atmosférou a přírodními úkazy je na tomto okruhu nespočet.'
             },
             {
               title: 'Výzvy na trase a křtinské stoupání',
-              description: 'Trasa s parametry 51,75 km a 1 096 metry převýšení nebyla ani v nejmenším zadarmo. Jednoznačně nejnáročnějším úsekem byl kopec ve Křtinách přímo za Výletní cukrárnou, kde jsme po červené značce museli na pouhém jednom kilometru překonat 100 výškových metrů. Další prověrkou byla navigace v úseku za Habrůvkou, kde se nám však díky minmutí odbočky podařilo najít skvělou a malebnou zkratku panenskou přírodou.\n'
+              description: 'Trasa s parametry 51,75 km a 1 096 metry převýšení nebyla ani v nejmenším zadarmo. Jednoznačně nejnáročnějším úsekem byl kopec ve Křtinách přímo za Výletní cukrárnou, kde jsme po červené značce museli na pouhém jednom kilometru překonat 100 výškových metrů. Další prověrkou byla navigace v úseku za Habrůvkou, kde se nám však díky minutí odbočky podařilo najít skvělou a malebnou zkratku panenskou přírodou.\n'
             },
             {
               title: 'Úlovek dne a chmelený cider za odměnu',
@@ -933,7 +923,7 @@ export default {
           mapyLink: 'https://mapy.com/s/mogupetulo',
         },
         {
-          id: 1,
+          id: 16,
           image: vysadek16Image,
           title: 'Štoly, mlha a houbařský ráj ⛏️',
           fullTitle: 'Invaze hub ve Zlatých horách',
@@ -946,7 +936,7 @@ export default {
           fullInformation: [
             {
               title: 'Štoly, houbařský ráj a tajemná mlha',
-              description: 'Tato trasa nabízí nádhernou kombinaci tajemné historie těžby zlata i tichých podzimních zákoutí. Hned po úvodním prozkoumání Černého jezera a prudkém výstupu na Táborské skály nás cesta ledla dál k unikátním historickým důlním dílům. Nikčina houbařská taktika a zapnutý radar na hříbky fungoval na jedničku – po celé trase nám doslova skákaly pod nohy obrovské kozáky i praváky. Následovaly fascintující štoly, jámy a přechod přes Příčný vrch. Druhý den nás čekala magická atmosférická mlha, která z lesní turistiky vytvořila nezapomenutelný zážitek.\n' +
+              description: 'Tato trasa nabízí nádhernou kombinaci tajemné historie těžby zlata i tichých podzimních zákoutí. Hned po úvodním prozkoumání Černého jezera a prudkém výstupu na Táborské skály nás cesta vedla dál k unikátním historickým důlním dílům. Nikčina houbařská taktika a zapnutý radar na hříbky fungoval na jedničku – po celé trase nám doslova skákaly pod nohy obrovské kozáky i praváky. Následovaly fascinující štoly, jámy a přechod přes Příčný vrch. Druhý den nás čekala magická atmosférická mlha, která z lesní turistiky vytvořila nezapomenutelný zážitek.\n' +
                   '<br><br><strong>Po cestě jsme míjeli:</strong> <br>',
               points: [
                 '<b>Přírodní památka Černé jezero (550 m n. m.) – dvě nádrže, z nichž jedna skrývá kouzelnou atmosféru</b>',
@@ -960,7 +950,6 @@ export default {
                 '<b>Studánka Nad Mírem (725 m n. m.) – parádní studánka (10 bodů z 10!)</b>',
                 '<b>Přístřešek Svatá Anna (610 m n. m.)</b>',
                 '<b>Zřícenina hradu Edelštejn (679 m n. m.) – zbytky zdiva a dochovaný hradní příkop</b>',
-
               ],
               footer: 'Míst s historickým duchem i dechberoucí atmosférou je na tomto okruhu nespočet.'
             },
@@ -993,10 +982,10 @@ export default {
           mapyLink: 'https://mapy.com/s/kalugugohe',
         },
         {
-          id: 1,
+          id: 17,
           image: vysadek17Image,
           title: 'Vizovické vrchy a Beskydy 🍂',
-          fullTitle: 'Lačnovské a Pučínské skály',
+          fullTitle: 'Lačnovské a Pulčínské skály',
           country: 'fi fi-cz',
           location: 'Česká Republika / Valašsko',
           description: 'Na dvoudenní víkendový výsadek do Vizovických vrchů a Beskyd jsme vyrazili přímo z Lužné barevnou podzimní přírodou. Vidina objevování pískovcových labyrintů, vyhlídek na hřebenech i bivaku na tichém místě nás přivítala po úvodním stoupání prvním pořádně ostrým protažením noh. Ikonická trasa plná majestátních skalních útvarů, atmosférických lesů a barevného listí prověřila naši fyzickou kondici i odhodlání čelit nastupujícímu chladu přímo v terénu. \n',
@@ -1006,7 +995,7 @@ export default {
           fullInformation: [
             {
               title: 'Lačnovské skály, Pulčínské řetězy a podzimní barvy',
-              description: 'Tová trasa nabízí nádhernou kombinaci divoké pískovcové přírody i tichých podzimních zákoutí. Po počátečním zahřátí kolem Žítkova buku a rozcestí U Oběšeného nás cesta vedla k Horním i Dolním Lačnovským skalám s unikátním pískovcovým „ementálem“. Druhý den po přechodu do CHKO Beskydy na nás čekaly vyhlášené Pulčínské skály s jednosměrným výstupem po řetězech, úzkými průrvami a skalními průchody. Celý přechod podtrhly neuvěřitelně kontrastní barvy končícího podzimu a zachovalé studánky po cestě.\n' +
+              description: 'Tato trasa nabízí nádhernou kombinaci divoké pískovcové přírody i tichých podzimních zákoutí. Po počátečním zahřátí kolem Žítkova buku a rozcestí U Oběšeného nás cesta vedla k Horním i Dolním Lačnovským skalám s unikátním pískovcovým „ementálem“. Druhý den po přechodu do CHKO Beskydy na nás čekaly vyhlášené Pulčínské skály s jednosměrným výstupem po řetězech, úzkými průrvami a skalními průchody. Celý přechod podtrhly neuvěřitelně kontrastní barvy končícího podzimu a zachovalé studánky po cestě.\n' +
                   '<br><br><strong>Po cestě jsme míjeli:</strong> <br>',
               points: [
                 '<b>Žítkův buk (660 m n. m.) – magický starý strom s neopakovatelnou atmosférou</b>',
@@ -1018,7 +1007,6 @@ export default {
                 '<b>Pulčínské skály (657 m n. m.) – národní přírodní rezervace s jednosměrným řetězovým výstupem</b>',
                 '<b>Vrch Hradisko (773 m n. m.) – nejvyšší bod celého víkendového přechodu</b>',
                 '<b>Dřevěná Útulňa Skaličí (704 m n. m.) – nová, čistá lesní stavba ideální na odpočinek i přespání</b>',
-
               ],
               footer: 'Míst s historickým duchem i dechberoucí atmosférou je na tomto okruhu nespočet.'
             },
@@ -1051,7 +1039,7 @@ export default {
           mapyLink: 'https://mapy.com/s/ketoludula',
         },
         {
-          id: 1,
+          id: 18,
           image: vysadek18Image,
           title: 'Přes Prosíčka na Štarkov ❄️',
           fullTitle: 'Prosíčka, Smutná skála a Štarkov',
@@ -1076,7 +1064,6 @@ export default {
                 '<b>Pavlův kopec (714 m n. m.) – místo našeho bivaku s výhledem do tří stran</b>',
                 '<b>Štarkov (679 m n. m.) – Přírodní památka Štarkov se zříceninou hradu a skalní branou</b>',
                 '<b>Rozcestí pod Štarkovem – konec našeho víkendového výsadku</b>',
-
               ],
               footer: 'Míst se skalním duchem i zimní atmosférou je na tomto okruhu víc, než by člověk ve Žďárských vrších čekal.'
             },
@@ -1109,6 +1096,12 @@ export default {
           mapyLink: 'https://mapy.com/s/nejolatefo',
         },
       ]
+    }
+  },
+  computed: {
+    // Nejvyšší id (nejnovější výsadek) nahoře, nejnižší dole.
+    sortedItems () {
+      return [...this.items].sort((a, b) => b.id - a.id)
     }
   }
 }

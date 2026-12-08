@@ -1,36 +1,36 @@
 <template>
-    <v-container>
-      <v-row justify="center" style="margin-bottom: 20px">
-        <v-col cols="12">
-          <h4 class="text-center">
-            Jaká je moje výbava a co mám na sobě při výsadcích
-          </h4>
-        </v-col>
-      </v-row>
-      <v-row justify="center" style="margin-bottom: 50px">
-        <v-col cols="7">
-          <div class="text-center">
-            protože správné vybavení je klíčem k pohodlnému a bezpečnému pobytu v přírodě. Najdete zde doporučení na osvědčené nástroje, oblečení a doplňky pro bushcraft, vandry i treky.
-          </div>
-        </v-col>
-      </v-row>
+  <v-container>
+    <v-row justify="center" style="margin-bottom: 20px">
+      <v-col cols="12">
+        <h4 class="text-center">
+          Jaká je moje výbava a co mám na sobě při výsadcích
+        </h4>
+      </v-col>
+    </v-row>
+    <v-row justify="center" style="margin-bottom: 50px">
+      <v-col cols="7">
+        <div class="text-center">
+          protože správné vybavení je klíčem k pohodlnému a bezpečnému pobytu v přírodě. Najdete zde doporučení na osvědčené nástroje, oblečení a doplňky pro bushcraft, vandry i treky.
+        </div>
+      </v-col>
+    </v-row>
 
-      <v-row justify="center">
-        <v-col
-            v-for="item in groupItems"
-            :key="item.id"
-            cols="12"
-            md="6"
-            class="d-flex justify-center"
-            style="margin-bottom: 40px"
-        >
-          <VybavaCard v-bind="item" />
-        </v-col>
-      </v-row>
-    </v-container>
+    <v-row justify="center">
+      <v-col
+          v-for="item in sortedGroupItems"
+          :key="item.id"
+          cols="12"
+          md="6"
+          class="d-flex justify-center"
+          style="margin-bottom: 40px"
+      >
+        <VybavaCard v-bind="item" />
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
 
-<script >
+<script>
 import VybavaCard from "@/components/VybavaCard.vue";
 
 import vareniImage from "@/assets/3-vareni.jpg";
@@ -45,7 +45,9 @@ export default {
   },
   data() {
     return {
-      imgsVareni: [],
+      // Novou věc přidej do skupiny s dalším číslem id (např. ve Vaření id: 13)
+      // a obrázek pojmenuj tak, aby byl podle abecedy na stejném pořadí (13. v řadě).
+      // Na webu se díky sortedGroupItems zobrazí nahoře.
       groupItems: [
         {
           id: 1,
@@ -140,12 +142,6 @@ export default {
               href: 'https://bit.ly/4nueUMP',
             },
             {
-              id: 12,
-              title: 'Batoh Wisport Reindeer 75 l',
-              description: '',
-              href: 'https://mltry.eu/hVrTC',
-            },
-            {
               id: 2,
               title: 'Sedátko skládací JUBÖ Bushcraft Seat Pad - Olive',
               description: '',
@@ -205,7 +201,12 @@ export default {
               description: '',
               href: 'https://go.dognet.com/?chid=ZbbXaOiD&url=https%3A%2F%2Fwww.bushcraftshop.cz%2Fnuz-morakniv-2000%2F',
             },
-
+            {
+              id: 12,
+              title: 'Batoh Wisport Reindeer 75 l',
+              description: '',
+              href: 'https://mltry.eu/hVrTC',
+            },
           ]
         },
         {
@@ -315,19 +316,19 @@ export default {
             {
               id: 7,
               title: 'Solognac 100',
-              description: 'Pánské prodyšné tričko ',
+              description: 'Pánské prodyšné tričko',
               href: 'https://bit.ly/47OR8Xx',
             },
             {
               id: 8,
               title: 'Renfort 520 Solognac',
-              description: 'Lovecké kalhoty ',
+              description: 'Lovecké kalhoty',
               href: 'https://bit.ly/41VQDXT',
             },
             {
               id: 9,
               title: 'Crosshunt 500',
-              description: 'Lovecké nepromokavé boty ',
+              description: 'Lovecké nepromokavé boty',
               href: 'https://bit.ly/4fP9g5u',
             },
             {
@@ -365,6 +366,16 @@ export default {
       ]
     }
   },
+  computed: {
+    // Skupiny (Vaření, Výstroj, Nocování, Oblečení) zůstávají v původním pořadí.
+    // Věci uvnitř každé skupiny: nejvyšší id (nejnovější) nahoře.
+    sortedGroupItems () {
+      return this.groupItems.map((g) => ({
+        ...g,
+        items: [...(g.items ?? [])].sort((a, b) => b.id - a.id),
+      }));
+    }
+  },
   created() {
     const modulesByGroupId = {
       1: import.meta.glob("/src/assets/vareni/*.{jpg,jpeg,png,webp,avif}", { eager: true, import: "default" }),
@@ -378,6 +389,8 @@ export default {
             .sort(([a], [b]) => a.localeCompare(b))
             .map(([, v]) => v);
 
+    // Obrázky se přiřazují podle id (id 1 = první obrázek ve složce podle abecedy),
+    // takže řazení na webu je neovlivní.
     this.groupItems = this.groupItems.map((g) => {
       const m = modulesByGroupId[g.id];
       if (!m) return g;

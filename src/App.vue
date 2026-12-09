@@ -28,13 +28,52 @@
 
 <script setup>
 //
+import { onMounted, onBeforeUnmount } from "vue";
 import HeaderSection from "@/components/Header.vue";
 import FooterSection from "@/components/Footer.vue";
 import { inject } from "@vercel/analytics"
+
+/*
+ * Zmenšování hlavičky při posunu stránky.
+ * Po posunu o COLLAPSE_AT px se banner a horní lišta odsunou nahoru
+ * a zůstane jen řádek s menu. Rozbalí se zase až pod EXPAND_AT px –
+ * rozdíl mezi hodnotami brání blikání na hranici.
+ * Třída se dává na <html>, protože mobilní menu (v-navigation-drawer)
+ * se vykresluje mimo .app-header a potřebuje o stavu vědět taky.
+ */
+const COLLAPSE_AT = 120;
+const EXPAND_AT = 40;
+
+let collapsed = false;
+
+// Levná kontrola: jen přečte pozici a třídu mění, až když se stav opravdu změní
+function updateHeader() {
+  const y = window.scrollY;
+  const next = collapsed ? y > EXPAND_AT : y > COLLAPSE_AT;
+  if (next !== collapsed) {
+    collapsed = next;
+    document.documentElement.classList.toggle("header-collapsed", collapsed);
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", updateHeader);
+  document.documentElement.classList.remove("header-collapsed");
+});
 </script>
 
 <style>
 @import './assets/styles/global.css';
+
+:root {
+  --menu-height: 40px; /* výška řádku s menu, který zůstane vidět */
+}
+
 .app-container {
   display: flex;
   flex-direction: column;
@@ -65,6 +104,25 @@ import { inject } from "@vercel/analytics"
   left: 0;
   right: 0;
   z-index: 2000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Zmenšená hlavička: celý blok se posune nahoru, vidět zůstane jen menu */
+html.header-collapsed .app-header{
+  transform: translateY(calc(-100% + var(--menu-height)));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Mobilní menu se vysouvá hned pod zmenšenou hlavičkou
+   (v Header.vue má napevno top 200–300 px podle velikosti banneru) */
+html.header-collapsed .mobile-drawer{
+  top: var(--menu-height) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header{
+    transition: none;
+  }
 }
 
 .app-footer{

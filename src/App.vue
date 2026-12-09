@@ -97,6 +97,13 @@ onBeforeUnmount(() => {
     margin: 0 auto;
   }
 }
+/* Na mobilu nechat obsahu celou šířku displeje, jen s malým okrajem */
+@media(max-width: 600px) {
+  .content-container {
+    max-width: 100%;
+    padding-inline: 12px;
+  }
+}
 
 .app-header{
   position: fixed;

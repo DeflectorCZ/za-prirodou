@@ -61,7 +61,12 @@ export default {
           title: 'Výběr vhodného místa pro bushcraft tábor',
           description: 'Jak na ideální místo pro stavbu přístřešku.',
           href: '/blog/03-pristresek'
-        },  
+        },
+        {
+          title: 'Jak na zimní spaní v hamace',
+          description: 'Co je potřeba a na co nezapomenout',
+          href: '/blog/04-zimnihamaka'
+        },
       ]
     }
   },

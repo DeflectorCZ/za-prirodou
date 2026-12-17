@@ -1,42 +1,200 @@
 <template>
   <v-container class="page">
-    <!-- Úvod -->
-    <h4 class="text-center mb-8">Bushcraft</h4>
-    <h5 class="text-center mb-4">Co to vlastně ten bushcraft je?</h5>
+    <!-- ÚVOD: nadpis, krátká definice a rychlé odkazy na části stránky -->
+    <div class="hero text-center">
+      <h4 class="mb-6">Bushcraft</h4>
+      <h5 class="mb-4">Co to vlastně ten bushcraft je?</h5>
 
-    <p class="intro text-center mb-6">
-      Bushcraft je pojem, který označuje soubor dovedností a znalostí potřebných k přežití a pohodlnému
-      <b>dlouhodobějšímu</b> životu v přírodě s využitím <b>přírodních zdrojů</b>.
-    </p>
+      <p class="intro mb-6">
+        Bushcraft je soubor dovedností a znalostí, díky kterým v přírodě nejen přežiješ, ale můžeš v ní
+        i pohodlně a <b>dlouhodoběji</b> žít s využitím <b>přírodních zdrojů</b>.
+      </p>
 
-    <v-divider class="my-6" />
+      <nav class="jump" aria-label="Obsah stránky">
+        <v-chip
+            v-for="link in jumpLinks"
+            :key="link.id"
+            :prepend-icon="link.icon"
+            color="#593b15"
+            variant="outlined"
+            @click="scrollTo(link.id)"
+        >
+          {{ link.label }}
+        </v-chip>
+      </nav>
+    </div>
 
-    <!-- Oddíly s body -->
-    <section v-for="(item, index) in items" :key="item.title" class="section">
-      <h5 class="mb-4">{{ index + 1 }}. {{ item.title }}</h5>
+    <!-- ZAČNI TADY: hlavní video. Přehrávač YouTube se načte až po kliknutí,
+         aby stránka zbytečně nestahovala stovky kB hned při otevření. -->
+    <section class="featured block" aria-labelledby="zacni-tady">
+      <p id="zacni-tady" class="eyebrow">
+        <v-icon icon="mdi-play-circle-outline" size="18" class="mr-1" />Začni tady
+      </p>
 
-      <ul>
-        <li v-for="(point, idx) in item.points" :key="idx" v-html="point" />
-      </ul>
+      <div class="player">
+        <iframe
+            v-if="playing"
+            :src="`https://www.youtube-nocookie.com/embed/${featured.id}?autoplay=1&rel=0`"
+            :title="featured.title"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+        />
+        <button
+            v-else
+            type="button"
+            class="poster"
+            :aria-label="`Přehrát video: ${featured.title}`"
+            @click="playing = true"
+        >
+          <img :src="`https://i.ytimg.com/vi/${featured.id}/maxresdefault.jpg`" alt="">
+          <v-icon icon="mdi-play-circle" size="76" class="poster-play" />
+        </button>
+      </div>
 
-      <v-divider class="my-6" />
+      <h5 class="mt-4 mb-2">{{ featured.title }}</h5>
+      <p class="featured-desc">{{ featured.description }}</p>
     </section>
 
-    <!-- Videa -->
-    <h4 class="text-center mt-12 mb-8">Videa o bushcraftu</h4>
+    <!-- HLAVNÍ OBLASTI: šest dlaždic, ty s videem odkazují na příslušnou sekci -->
+    <section id="oblasti" class="block">
+      <h4 class="text-center mb-2">Hlavní oblasti bushcraftu</h4>
+      <p class="lead text-center mb-6">Šest dovedností, na kterých bushcraft stojí.</p>
 
-    <v-row justify="center">
-      <v-col
-          v-for="video in videos"
-          :key="video.href"
-          cols="12"
-          sm="6"
-          lg="4"
-          class="d-flex justify-center"
-      >
-        <VideoCard v-bind="video" />
-      </v-col>
-    </v-row>
+      <v-row>
+        <v-col v-for="area in areas" :key="area.title" cols="12" sm="6" md="4">
+          <v-card
+              class="area-card h-100"
+              :class="{ 'area-card--link': area.target }"
+              rounded="xl"
+              elevation="3"
+              :link="Boolean(area.target)"
+              :tabindex="area.target ? 0 : undefined"
+              :role="area.target ? 'link' : undefined"
+              @click="area.target && scrollTo(area.target)"
+              @keyup.enter="area.target && scrollTo(area.target)"
+          >
+            <div class="area-head">
+              <v-icon :icon="area.icon" size="30" class="area-icon" />
+              <span class="area-title">{{ area.title }}</span>
+            </div>
+            <p class="area-text">{{ area.text }}</p>
+            <p v-if="area.target" class="area-foot">
+              <v-icon icon="mdi-play-circle" size="18" class="mr-1" />{{ area.videoLabel }}
+            </p>
+            <p v-else class="area-foot area-foot--muted">
+              Video zatím není.
+              <a :href="links.facebook" target="_blank" rel="noopener" @click.stop>Napiš, co tě zajímá</a>
+            </p>
+          </v-card>
+        </v-col>
+      </v-row>
+    </section>
+
+    <!-- BUSHCRAFT VS. SURVIVAL: srovnání ve dvou sloupcích -->
+    <section class="block">
+      <h4 class="text-center mb-6">Bushcraft vs. survival</h4>
+
+      <v-row>
+        <v-col v-for="side in comparison" :key="side.title" cols="12" sm="6">
+          <v-card class="compare-card h-100" :class="side.variant" rounded="xl" elevation="3">
+            <div class="compare-head">
+              <v-icon :icon="side.icon" size="26" class="mr-2" />{{ side.title }}
+            </div>
+            <ul class="compare-list">
+              <li v-for="point in side.points" :key="point">{{ point }}</li>
+            </ul>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <p class="lead text-center mt-6">
+        Dovednosti se do velké míry překrývají. Kdo má za sebou pár nocí v lese a umí rozdělat oheň,
+        zvládne i nečekanou situaci s mnohem větším klidem.
+      </p>
+    </section>
+
+    <!-- Zbytek stránky: videa prokládaná textem. Pořadí se mění jen v poli "blocks". -->
+    <template v-for="block in blocks" :key="block.key">
+      <!-- Skupina videí -->
+      <section v-if="block.type === 'videos'" :id="block.group.id" class="block">
+        <h4 class="text-center mb-2">
+          <v-icon :icon="block.group.icon" size="28" class="mr-1 heading-icon" />{{ block.group.title }}
+        </h4>
+        <p class="lead text-center mb-6">{{ block.group.lead }}</p>
+
+        <v-row justify="center">
+          <v-col
+              v-for="video in videosIn(block.group.id)"
+              :key="video.id"
+              cols="12"
+              sm="6"
+              class="d-flex justify-center"
+          >
+            <VideoCard :href="video.href" :title="video.title" :description="video.description" />
+          </v-col>
+        </v-row>
+      </section>
+
+      <!-- Textové oddíly -->
+      <section v-else class="block">
+        <v-row>
+          <v-col
+              v-for="section in block.sections"
+              :key="section.title"
+              cols="12"
+              :md="block.sections.length > 1 ? 6 : 12"
+          >
+            <div class="text-section" :class="{ 'text-section--note': section.note }">
+              <h5 class="mb-3">
+                <v-icon v-if="section.icon" :icon="section.icon" size="22" class="mr-1 heading-icon" />{{ section.title }}
+              </h5>
+              <ul>
+                <li v-for="(point, idx) in section.points" :key="idx">
+                  <b v-if="point.label">{{ point.label }}:</b>
+                  {{ point.text }}
+                  <router-link v-if="point.link" :to="point.link.to">{{ point.link.label }}</router-link>
+                </li>
+              </ul>
+            </div>
+          </v-col>
+        </v-row>
+      </section>
+    </template>
+
+    <!-- KOMUNITA: výzva na konec stránky -->
+    <section id="komunita" class="block cta text-center">
+      <v-icon icon="mdi-campfire" size="48" class="cta-icon" />
+      <h4 class="mt-2 mb-3">Přisedni si k ohni</h4>
+      <p class="cta-text mb-6">
+        Máš vlastní fintu na rozdělání ohně, závěs na kotlík nebo jinou táborovou vychytávku?
+        Ukaž ji ostatním ve FB skupině <b>Deflector a Procházkáři</b>. A jestli tě videa baví,
+        odebírej kanál, ať ti neuteče další.
+      </p>
+      <div class="cta-buttons">
+        <v-btn
+            :href="links.facebook"
+            target="_blank"
+            rel="noopener"
+            color="#7b8f3b"
+            size="large"
+            rounded="xl"
+            prepend-icon="mdi-facebook"
+        >
+          Přidat se do skupiny
+        </v-btn>
+        <v-btn
+            :href="links.youtubeSubscribe"
+            target="_blank"
+            rel="noopener"
+            color="#593b15"
+            size="large"
+            rounded="xl"
+            prepend-icon="mdi-youtube"
+        >
+          Odebírat na YouTube
+        </v-btn>
+      </div>
+    </section>
   </v-container>
 </template>
 
@@ -44,148 +202,544 @@
 <script>
 import VideoCard from '@/components/VideoCard.vue'
 
+const youtubeHref = (id) => `https://www.youtube.com/watch?v=${id}`
+
 export default {
   components: {
     VideoCard
   },
   data() {
     return {
-      items: [
+      playing: false,
+
+      links: {
+        facebook: 'https://www.facebook.com/groups/deflectoraprochazkari',
+        youtubeSubscribe: 'https://www.youtube.com/c/DeflectorBushcraft?sub_confirmation=1'
+      },
+
+      jumpLinks: [
+        { id: 'oblasti', label: 'Oblasti', icon: 'mdi-view-grid-outline' },
+        { id: 'ohen', label: 'Oheň', icon: 'mdi-fire' },
+        { id: 'pristresek', label: 'Přístřešek', icon: 'mdi-home-roof' },
+        { id: 'vyroba', label: 'Výroba', icon: 'mdi-axe' },
+        { id: 'komunita', label: 'Komunita', icon: 'mdi-account-group' }
+      ],
+
+      // Dlaždice "Hlavní oblasti". target = id sekce s videi, null = video zatím není.
+      areas: [
         {
-          title: 'Definice bushcraftu',
+          icon: 'mdi-fire',
+          title: 'Oheň',
+          text: 'Rozdělání ohně bez zápalek (křesadlo, tření), výběr troudu a podpalu, bezpečné ohniště a jeho důkladné uhašení.',
+          target: 'ohen',
+          videoLabel: '2 videa o křesadle'
+        },
+        {
+          icon: 'mdi-home-roof',
+          title: 'Přístřeší',
+          text: 'Stavba přístřešku z přírodních materiálů, ale i práce s plachtou (tarpem) a spaní v hamace.',
+          target: 'pristresek',
+          videoLabel: 'Stavba přístřešku'
+        },
+        {
+          icon: 'mdi-water',
+          title: 'Voda',
+          text: 'Hledání vody a její úprava: převaření, filtrace nebo chemická dezinfekce. Bez vody to v lese dlouho nejde.',
+          target: null
+        },
+        {
+          icon: 'mdi-fish',
+          title: 'Potrava',
+          text: 'Sběr jedlých rostlin a plodů, rybolov a vaření na ohni. Rybaření i lov mají v Česku svá pravidla a povolenky.',
+          target: null
+        },
+        {
+          icon: 'mdi-axe',
+          title: 'Nástroje',
+          text: 'Bezpečná práce s nožem, sekerou a pilou, výroba nástrojů a vybavení tábora.',
+          target: 'vyroba',
+          videoLabel: '6 videí o výrobě'
+        },
+        {
+          icon: 'mdi-compass-outline',
+          title: 'Orientace',
+          text: 'Mapa a buzola jako základ, k tomu orientace podle slunce a hvězd. Mech na kmenech jako „ukazatel severu“ spolehlivě nefunguje.',
+          target: null
+        }
+      ],
+
+      comparison: [
+        {
+          title: 'Bushcraft',
+          icon: 'mdi-pine-tree',
+          variant: 'compare-card--bushcraft',
           points: [
-            '<b>Bushcraft</b> pochází z anglického slova „bush“ (divočina) a „craft“ (řemeslo, umění).',
-            'Jde o praktické dovednosti, které umožňují člověku fungovat v přírodě bez moderních technologií.',
-            'Cílem není jen přežití, ale hlavně komfortní pobyt v přírodě s respektem k prostředí.'
+            'Dobrovolný a dlouhodobější pobyt v přírodě.',
+            'Cílem je pohodlí a pohoda, ne jen přežít.',
+            'Máš čas, plán i vybavení.',
+            'Jde o znalost přírody a poctivé řemeslo.'
           ]
         },
         {
-          title: 'Historie a původ',
+          title: 'Survival',
+          icon: 'mdi-alert-outline',
+          variant: 'compare-card--survival',
           points: [
-            'Kořeny sahají k původním obyvatelům (Indiáni, Aboridžinci), kteří žili v souladu s přírodou.',
-            'Moderní bushcraft se rozvinul díky cestovatelům, lovcům a průzkumníkům.',
-            'V současnosti je populární jako koníček, součást outdoorového životního stylu a survivalu.'
-          ]
-        },
-        {
-          title: 'Hlavní oblasti bushcraftu',
-          points: [
-            '<b>Oheň:</b> rozdělávání ohně bez zápalek (tření, křesadlo).',
-            '<b>Přístřeší:</b> stavba z přírodních materiálů.',
-            '<b>Voda:</b> získávání a čištění vody (filtrace, převaření).',
-            '<b>Potrava:</b> lov, rybolov, sběr jedlých rostlin.',
-            '<b>Nástroje:</b> výroba a používání nožů, seker, improvizovaných nástrojů.',
-            '<b>Orientace:</b> navigace bez GPS (slunce, hvězdy, přírodní znamení).'
-          ]
-        },
-        {
-          title: 'Bushcraft vs. survival',
-          points: [
-            '<b>Bushcraft</b> = dlouhodobý pobyt v přírodě, pohodlí, znalosti přírody.',
-            '<b>Survival</b> = krizová situace, rychlé přežití, minimalizace rizik.'
-          ]
-        },
-        {
-          title: 'Etika a filozofie bushcraftu',
-          points: [
-            '<b>Respekt k přírodě:</b> „Leave no trace“ (nezanechávej stopy).',
-            '<b>Udržitelnost:</b> využívání přírodních zdrojů bez poškození ekosystému.',
-            '<b>Psychologický aspekt:</b> návrat k jednoduchosti, odpočinek od civilizace.'
-          ]
-        },
-        {
-          title: 'Moderní význam',
-          points: [
-            'Bushcraft je dnes populární díky YouTube kanálům, knihám a kurzům.',
-            'Slouží jako relaxace, trénink dovedností a příprava na krizové situace.'
+            'Nečekaná krizová situace.',
+            'Cílem je přežít a dostat se do bezpečí.',
+            'Rozhoduje čas a co nejmenší riziko.',
+            'Často jen s tím, co máš zrovna u sebe.'
           ]
         }
       ],
+
+      // Skupiny videí. Každé video níže má "group" s jedním z těchto id.
+      videoGroups: [
+        {
+          id: 'ohen',
+          icon: 'mdi-fire',
+          title: 'Oheň',
+          lead: 'Křesadlo je základ. Dva díly o tom, jak z jiskry udělat oheň.'
+        },
+        {
+          id: 'pristresek',
+          icon: 'mdi-home-roof',
+          title: 'Přístřešek',
+          lead: 'Trvalý přístřešek jen se skládací pilou, sekerou, nožem a jutovým provázkem.'
+        },
+        {
+          id: 'vyroba',
+          icon: 'mdi-axe',
+          title: 'Výroba a vychytávky do tábora',
+          lead: 'Křeslo, stolička, kořenky, závěs na kotlík, pouzdro na sekeru a pár vychytávek, které se v lese hodí.'
+        }
+      ],
+
+      // Textové oddíly. label = tučný začátek bodu, link = interní odkaz na jinou stránku webu.
+      textSections: {
+        definice: {
+          title: 'Definice bushcraftu',
+          icon: 'mdi-book-open-variant',
+          points: [
+            { label: 'Bushcraft', text: 'se skládá z anglických slov „bush“ (buš, divočina) a „craft“ (řemeslo, dovednost).' },
+            { text: 'Jde o praktické dovednosti, díky kterým v přírodě obstojíš a nejsi závislý na moderních technologiích.' },
+            { text: 'Cílem není jen přežít, ale hlavně v přírodě pohodlně pobývat a chovat se k ní s respektem.' }
+          ]
+        },
+        historie: {
+          title: 'Historie a původ',
+          icon: 'mdi-history',
+          points: [
+            { text: 'Kořeny sahají k původním obyvatelům Severní Ameriky, Austrálie nebo severu Evropy, kteří s přírodou žili v souladu a uměli využít její zdroje.' },
+            { text: 'Samotné slovo se v angličtině používalo už v 19. století v Austrálii a jižní Africe pro dovednosti potřebné k životu v buši.' },
+            { text: 'Moderní podobu mu daly knihy a kurzy, například kanadského instruktora Morse Kochanského a britského průvodce Raye Mearse, jehož televizní pořady bushcraft proslavily po celém světě.' },
+            { text: 'U nás má podobného ducha trampování, které se v českých lesích rozvíjí od začátku 20. století.' }
+          ]
+        },
+        etika: {
+          title: 'Etika a filozofie bushcraftu',
+          icon: 'mdi-leaf',
+          points: [
+            { label: 'Respekt k přírodě', text: 'zásady „Leave No Trace“ (nezanechávej stopy). Co doneseš, to odneseš, a místo opustíš tak, jak jsi ho našel.' },
+            { label: 'Udržitelnost', text: 'na oheň sbírej suché a spadlé dřevo, živé stromy nech na pokoji.' },
+            { label: 'Psychologický aspekt', text: 'návrat k jednoduchosti, klid a odpočinek od civilizace.' }
+          ]
+        },
+        pravidla: {
+          title: 'Pravidla v Česku',
+          icon: 'mdi-scale-balance',
+          note: true,
+          points: [
+            { text: 'Každý les má svého vlastníka. Rozdělávat oheň v lese a do 50 m od jeho okraje zakazuje lesní zákon, pokud nemáš souhlas vlastníka.' },
+            { text: 'Lámat nebo kácet živé stromy bez souhlasu vlastníka nesmíš.' },
+            { text: 'V národních parcích a chráněných krajinných oblastech platí přísnější pravidla, nocovat se často smí jen na vyhrazených místech.' },
+            { text: 'Za sucha a při vyhlášeném nebezpečí požáru oheň nerozdělávej vůbec.' }
+          ]
+        },
+        moderni: {
+          title: 'Moderní význam',
+          icon: 'mdi-youtube',
+          points: [
+            { text: 'Bushcraft je dnes populární díky YouTube kanálům, knihám a kurzům.' },
+            { text: 'Slouží jako relaxace, trénink dovedností i příprava na krizové situace.' },
+            { text: 'Začít se dá hned, nejlépe víkendem v lese.', link: { to: '/vybava', label: 'Co si vzít s sebou?' } }
+          ]
+        }
+      },
+
+      // Video "Začni tady" je nahoře zvlášť, ostatní jsou rozdělené do skupin.
+      featuredId: 'AY18GcgunJg',
       videos: [
         {
-          href: 'https://www.youtube.com/watch?v=AY18GcgunJg',
+          id: 'AY18GcgunJg',
+          group: 'start',
           title: 'Základy Bushcraftu ➠ První kroky ve světě přežití v divočině',
-          description: 'V tomto videu ti řeknu svůj pohled na to, co je to bushcraft. Video je úvodem do této problematiky a slouží k osvětlení toho, co to vlastně ten bushcraft je :-)',
+          description: 'V tomto videu ti řeknu svůj pohled na to, co je to bushcraft. Video je úvodem do této problematiky a slouží k osvětlení toho, co to vlastně ten bushcraft je :-)'
         },
         {
-          href: 'https://www.youtube.com/watch?v=P-hpZB0WN48',
-          title: 'BUSHCRAFT: 5 vychytávek do lesa',
-          description: '5 druhů malých vychytávek, které vám pomohou zvýšit pohodu při lesních aktivitách, nebo vám můžou pomoci v obtížných situacích :-)',
-        },
-        {
-          href: 'https://www.youtube.com/watch?v=XSjKYrwxtWM',
+          id: 'XSjKYrwxtWM',
+          group: 'ohen',
           title: 'Bushcraft: Rozdělání ohně křesadlem ➠ I. Březová kůra',
-          description: 'Toto video je spíše pro začínající bushcrafťáky. Nicméně si myslím, že si v něm může každý najít něco, a když ne, tak aspoň uvidí, jak s březovkou bojuju já :-D',
+          description: 'Toto video je spíše pro začínající bushcrafťáky. Nicméně si myslím, že si v něm může každý něco najít, a když ne, tak aspoň uvidí, jak s březovkou bojuju já :-D'
         },
         {
-          href: 'https://www.youtube.com/watch?v=x9kxMWrhWgs',
+          id: 'x9kxMWrhWgs',
+          group: 'ohen',
           title: 'Bushcraft: Rozdělání ohně křesadlem ➠ II. Jutový provázek',
           // Původně tu byl stejný popis jako u dílu s březovou kůrou – zkontroluj, jestli sedí.
-          description: 'Druhý díl o rozdělávání ohně křesadlem, tentokrát s jutovým provázkem. Video je spíše pro začínající bushcrafťáky, ale něco si v něm najde každý :-)',
+          description: 'Druhý díl o rozdělávání ohně křesadlem, tentokrát s jutovým provázkem. Video je spíše pro začínající bushcrafťáky, ale něco si v něm najde každý :-)'
         },
         {
-          href: 'https://www.youtube.com/watch?v=uLj4RiDVu5k',
-          title: 'Výroba bushcraft kořenky ➠ Výroba, rady a vychytávky',
-          description: 'V tomto videu jsem se pokusil vyrobit kořenky a myslím, že se mi to i povedlo :-) Tak snad se vám bude návod líbit ;-)',
-        },
-        {
-          href: 'https://www.youtube.com/watch?v=DpsoC1MfsJY',
-          title: 'Bushcraft pouzdro na sekeru',
-          description: 'To si tak jednou jdete lesem a ztratíte pouzdro na sekeru… Co budete dělat? Toto videjko vám snad poskytne radu, či alespoň inspiraci :-)',
-        },
-        {
-          href: 'https://www.youtube.com/watch?v=XVKbS7lEqN4',
-          title: 'Bushcraft křeslo bez hřebíků ➠ Just Relax :-)',
-          description: 'Křeslo bez jediného hřebíku :-) Stačí sekera, pila, nůž a kus provázku a máte velké křeslo s pořádnou nosností. Výroba zabere zhruba hodinu :-)',
-        },
-        {
-          href: 'https://www.youtube.com/watch?v=QdjKDEeYK2E',
+          id: 'QdjKDEeYK2E',
+          group: 'pristresek',
           title: 'Stavba přístřešku ➠ 1. díl: základní konstrukce',
-          description: 'Společně začínáme nový projekt – stavbu trvalého přístřešku. Používám jen základní nářadí: skládací pilu, sekeru a nůž :-) A k tomu silnější jutový provázek :-)',
+          description: 'Společně začínáme nový projekt – stavbu trvalého přístřešku. Používám jen základní nářadí: skládací pilu, sekeru a nůž :-) A k tomu silnější jutový provázek :-)'
         },
         {
-          href: 'https://www.youtube.com/watch?v=jJtCzgYgaLY',
+          id: 'XVKbS7lEqN4',
+          group: 'vyroba',
+          title: 'Bushcraft křeslo bez hřebíků ➠ Just Relax :-)',
+          description: 'Křeslo bez jediného hřebíku :-) Stačí sekera, pila, nůž a kus provázku a máte velké křeslo s pořádnou nosností. Výroba zabere zhruba hodinu :-)'
+        },
+        {
+          id: 'jJtCzgYgaLY',
+          group: 'vyroba',
           title: 'Bushcraft stolička ➠ Snadněji už to nejde',
-          description: 'Tak jsem si řekl, že bych mohl vyrobit stoličku k ohni, a to co nejjednodušeji, s tím, že to musí být stále stolička, a ne jen kláda hozená na zem. Druhou podmínkou bylo použití co nejméně nástrojů :-) No a výsledek vidíte ve videu :-)',
+          description: 'Tak jsem si řekl, že bych mohl vyrobit stoličku k ohni, a to co nejjednodušeji. Pořád to ale musí být stolička, a ne jen kláda hozená na zem. Druhou podmínkou bylo použít co nejméně nástrojů :-) No a výsledek vidíte ve videu :-)'
         },
         {
-          href: 'https://www.youtube.com/watch?v=g8aEkhB3-3E',
+          id: 'g8aEkhB3-3E',
+          group: 'vyroba',
           title: 'Jak vyrobit závěs na KOTLÍK ➠ 3 druhy',
-          description: 'V tomto videu uvidíte výrobu tří druhů závěsů na kotlík, od jednoduchého po složitější. Pokud používáte jiné, budu moc rád, když nám je ukážete ve FB skupině „Deflector a Procházkáři“ :-)',
+          description: 'V tomto videu uvidíte výrobu tří druhů závěsů na kotlík, od jednoduchého po složitější. Pokud používáte jiné, budu moc rád, když nám je ukážete ve FB skupině „Deflector a Procházkáři“ :-)'
+        },
+        {
+          id: 'uLj4RiDVu5k',
+          group: 'vyroba',
+          title: 'Výroba bushcraft kořenky ➠ Výroba, rady a vychytávky',
+          description: 'V tomto videu jsem se pokusil vyrobit kořenky a myslím, že se mi to i povedlo :-) Tak snad se vám bude návod líbit ;-)'
+        },
+        {
+          id: 'DpsoC1MfsJY',
+          group: 'vyroba',
+          title: 'Bushcraft pouzdro na sekeru',
+          description: 'To si tak jednou jdete lesem a ztratíte pouzdro na sekeru… Co budete dělat? Toto videjko vám snad poskytne radu, či alespoň inspiraci :-)'
+        },
+        {
+          id: 'P-hpZB0WN48',
+          group: 'vyroba',
+          title: 'BUSHCRAFT: 5 vychytávek do lesa',
+          description: '5 druhů malých vychytávek, které vám zvýší pohodu při lesních aktivitách, nebo vám můžou pomoci v obtížných situacích :-)'
         }
-      ],
+      ]
+    }
+  },
+
+  computed: {
+    featured() {
+      return this.videos.find((video) => video.id === this.featuredId)
+    },
+
+    // Pořadí zbytku stránky: videa a text se střídají, aby návštěvník nečetl dlouhý blok bez obrázku.
+    blocks() {
+      const group = (id) => this.videoGroups.find((g) => g.id === id)
+      const text = (...keys) => keys.map((key) => this.textSections[key])
+
+      return [
+        { key: 'v-ohen', type: 'videos', group: group('ohen') },
+        { key: 't-zaklad', type: 'text', sections: text('definice', 'historie') },
+        { key: 'v-pristresek', type: 'videos', group: group('pristresek') },
+        { key: 't-etika', type: 'text', sections: text('etika', 'pravidla') },
+        { key: 'v-vyroba', type: 'videos', group: group('vyroba') },
+        { key: 't-moderni', type: 'text', sections: text('moderni') }
+      ]
+    }
+  },
+
+  methods: {
+    videosIn(groupId) {
+      return this.videos
+          .filter((video) => video.group === groupId)
+          .map((video) => ({ ...video, href: youtubeHref(video.id) }))
+    },
+
+    scrollTo(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 }
 </script>
 
 <style scoped>
-/* Jeden kontejner pro celou stránku: na mobilu přes celou šířku,
-   na velké obrazovce omezený na pohodlnou délku řádku */
+/* Barvy webu: olivová lišta a videokarty, hnědé nadpisy, krémové pozadí */
 .page {
+  --olive: #7b8f3b;
+  --olive-dark: #5d6d2b;
+  --brown: #593b15;
+  --ink: #0f1a0f;
+  --paper: #fffdf0;
+
   max-width: 820px;
   padding-inline: 0;
 }
 
-.intro {
+/* Sekce, na které se skáče z odkazů – rezerva pro lepivé menu nahoře */
+.block {
+  margin-top: 64px;
+  scroll-margin-top: 64px;
+}
+
+.intro,
+.lead,
+.featured-desc,
+.cta-text {
   max-width: 640px;
   margin-inline: auto;
   line-height: 1.6;
 }
 
-.section ul {
+.lead {
+  opacity: 0.85;
+}
+
+.heading-icon {
+  color: var(--olive-dark);
+  vertical-align: -3px;
+}
+
+/* --- Rychlé odkazy --- */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* --- Začni tady --- */
+.featured {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--olive);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  background: var(--ink);
+}
+
+.player iframe,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.poster {
+  padding: 0;
+  cursor: pointer;
+  background: none;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.poster-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+  transition: transform 0.2s ease;
+}
+
+.poster:hover img {
+  transform: scale(1.03);
+}
+
+.poster:hover .poster-play {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.poster:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: -3px;
+}
+
+/* --- Hlavní oblasti --- */
+.area-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 4px solid var(--olive);
+}
+
+.area-card--link:hover {
+  border-top-color: var(--brown);
+}
+
+.area-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.area-icon {
+  color: var(--olive-dark);
+}
+
+.area-title {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.area-text {
+  flex: 1;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.area-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--olive-dark);
+}
+
+.area-foot--muted {
+  font-weight: 400;
+  opacity: 0.8;
+  color: var(--ink);
+}
+
+.area-foot a {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+/* --- Bushcraft vs. survival --- */
+.compare-card {
+  padding: 18px 20px;
+  color: #fff;
+}
+
+.compare-card--bushcraft {
+  background: var(--olive);
+}
+
+.compare-card--survival {
+  background: var(--brown);
+}
+
+.compare-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.compare-list {
+  padding-inline-start: 1.25rem;
+  margin: 0;
+}
+
+.compare-list li {
+  line-height: 1.55;
+  margin-bottom: 0.35rem;
+}
+
+/* --- Textové oddíly --- */
+.text-section {
+  height: 100%;
+  padding: 4px 0 4px 16px;
+  border-left: 4px solid var(--olive);
+}
+
+.text-section--note {
+  padding: 14px 16px 10px 16px;
+  border-left-color: var(--brown);
+  border-radius: 0 12px 12px 0;
+  background: rgba(89, 59, 21, 0.07);
+}
+
+.text-section ul {
   list-style-position: outside;
   padding-inline-start: 1.25rem;
   margin: 0;
 }
 
-.section li {
+.text-section li {
   line-height: 1.6;
   margin-bottom: 0.5rem;
+}
+
+.text-section a {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+/* --- Komunita --- */
+.cta {
+  padding: 36px 20px;
+  border-radius: 24px;
+  background: rgba(123, 143, 59, 0.14);
+}
+
+.cta-icon {
+  color: var(--brown);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 /* VideoCard má napevno šířku 380 px – na úzkém mobilu ji nenecháme přetéct */
 .page :deep(.v-card) {
   max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster img,
+  .poster-play {
+    transition: none;
+  }
 }
 </style>

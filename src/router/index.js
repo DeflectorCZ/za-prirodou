@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router/auto'
 import { routes } from 'vue-router/auto-routes'
+import { pageMeta } from '@/data/stranky.js'
 
 // Nová stránka začíná nahoře, tlačítko Zpět vrátí na místo, odkud člověk odešel.
 // Stránky se v App.vue střídají s přechodem, proto se při návratu čeká, až stará zmizí
@@ -22,6 +23,36 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior,
+})
+
+// Titulek, popis a hlavní adresa při přechodu mezi stránkami. První načtení je má už v HTML.
+function updateHead (path) {
+  const { title, description, url } = pageMeta(path)
+  document.title = title
+
+  let descriptionTag = document.querySelector('meta[name="description"]')
+  if (!descriptionTag) {
+    descriptionTag = document.createElement('meta')
+    descriptionTag.name = 'description'
+    document.head.append(descriptionTag)
+  }
+  descriptionTag.content = description
+
+  let canonicalTag = document.querySelector('link[rel="canonical"]')
+  if (!url) {
+    canonicalTag?.remove()
+    return
+  }
+  if (!canonicalTag) {
+    canonicalTag = document.createElement('link')
+    canonicalTag.rel = 'canonical'
+    document.head.append(canonicalTag)
+  }
+  canonicalTag.href = url
+}
+
+router.afterEach((to, from, failure) => {
+  if (!failure) updateHead(to.path)
 })
 
 // Workaround for https://github.com/vitejs/vite/issues/11804

@@ -4,7 +4,7 @@
 //  1. vytvoř soubor src/pages/blog/05-nazev.vue (nejlepší je zkopírovat 03-pristresek.vue)
 //  2. obrázek 1200 × 800 dej do src/assets/blog a přidej jeho import níže
 //  3. přidej článek sem NAHORU, slug je název souboru bez .vue
-//  4. přidej adresu do public/sitemap.xml
+//  4. přidej titulek a popis do src/data/stranky.js, jinak se článek neukáže správně při sdílení
 import hamakaImage from '@/assets/blog/04-zimnihamaka.jpg'
 import pristresekImage from '@/assets/blog/03-kdePristresek.jpg'
 import chybyImage from '@/assets/blog/02-zacatecnickeChyby.jpg'

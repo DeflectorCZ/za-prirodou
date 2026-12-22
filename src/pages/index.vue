@@ -83,7 +83,7 @@
 
       <v-row>
         <v-col v-for="trip in trips" :key="trip.id" cols="12" md="4">
-          <v-card to="/trasy-tipy" class="trip-card h-100" rounded="xl" elevation="4">
+          <v-card :to="`/trasy-tipy?otevrit=${trip.id}`" class="trip-card h-100" rounded="xl" elevation="4">
             <div class="trip-head">
               <span class="trip-emoji" aria-hidden="true">{{ trip.emoji }}</span>
               <div>

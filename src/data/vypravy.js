@@ -111,7 +111,7 @@ const trips = [
       },
       {
         title: 'Závěrem',
-        description: 'Celý čundr byl plný krásných výhledů, podzimních barev, přírodních scenérií a historických památek. Dva dny v Hostýnských vrších nám nabídly nejen fyzickou aktivitu, ale i duševní relax v srdci moravské přírody. Pokud hledáte inspiraci na víkendový výlet, tenhle čundr rozhodně stojí za to!'
+        description: 'Celý čundr byl plný krásných výhledů, podzimních barev, přírodních scenérií a historických památek. Dva dny v Hostýnských vrších nám nabídly nejen fyzickou aktivitu, ale i duševní relax v srdci moravské přírody. Pokud hledáš inspiraci na víkendový výlet, tenhle čundr rozhodně stojí za to!'
       }
     ],
     chips: [
@@ -353,7 +353,7 @@ const trips = [
     videoLinks: [ {
       href: 'https://www.youtube.com/watch?v=eYPUd8r1Xc4',
       title: 'Výsadek Česká Kanada + Bunkr',
-      description: 'Putování Českou Kanadou nás provedlo přes rozhledny, tajuplné žulové balvany, rybníky i kouzelné lesní louky, a nakonec skončilo překvapením v podobě noci v bunkru. I přes zatažené počasí mělo celé dobrodružství parádní atmosféru a ukázalo, jak krásná a rozmanitá tato oblast je. Pokud hledáte nenáročný, ale zážitkový výlet, Česká Kanada vás nezklame. '
+      description: 'Putování Českou Kanadou nás provedlo přes rozhledny, tajuplné žulové balvany, rybníky i kouzelné lesní louky, a nakonec skončilo překvapením v podobě noci v bunkru. I přes zatažené počasí mělo celé dobrodružství parádní atmosféru a ukázalo, jak krásná a rozmanitá tato oblast je. Pokud hledáš nenáročný, ale zážitkový výlet, Česká Kanada tě nezklame. '
     }
     ],
   },
@@ -389,11 +389,11 @@ const trips = [
       },
       {
         title: 'Druhý den ve znamení pramenů a skal',
-        description: 'Ráno po snídani jsme pokračovali k našemu druhému hlavnímu cíli — prameni Sázavy. Ten nás svou atmosférou nadchl dokonce o něco víc než ten předchozí. Cesta nás dále vedla přes nádherné hluboké lesy, které nás dovedly až k úpatí Tisůvky (800 m). Nikča po cestě stihla prověřit i jeden z místních posedů, než jsme se pustili do finálního stoupání. Výstup na samotný vrchol byl sice docela vyčerpávající, ale ten pocit, když stojíte na skále s parádním výhledem, za tu námahu rozhodně stál. Na úplný závěr jsme se ještě zastavili u Partyzánského památníku, což byla symbolická tečka za celým putováním.'
+        description: 'Ráno po snídani jsme pokračovali k našemu druhému hlavnímu cíli — prameni Sázavy. Ten nás svou atmosférou nadchl dokonce o něco víc než ten předchozí. Cesta nás dále vedla přes nádherné hluboké lesy, které nás dovedly až k úpatí Tisůvky (800 m). Nikča po cestě stihla prověřit i jeden z místních posedů, než jsme se pustili do finálního stoupání. Výstup na samotný vrchol byl sice docela vyčerpávající, ale ten pocit, když stojíš na skále s parádním výhledem, za tu námahu rozhodně stál. Na úplný závěr jsme se ještě zastavili u Partyzánského památníku, což byla symbolická tečka za celým putováním.'
       },
       {
         title: 'Shrnutí',
-        description: 'Tento dvoudenní vandr nás provedl nádhernými lesy a prověřil naši fyzičku hlavně při výstupu na Tisůvku, který byl sice vyčerpávající, ale výhled za tu námahu rozhodně stál. Celá trasa od Cikháje až k pramenům a památníkům nabízí krásné prostředí a kousek historie v podobě partyzánských úkrytů. Pokud hledáte klid a čistou přírodu Vysočiny, je tato oblast s přespáním pod širákem (nebo v hamace) sázkou na jistotu.'
+        description: 'Tento dvoudenní vandr nás provedl nádhernými lesy a prověřil naši fyzičku hlavně při výstupu na Tisůvku, který byl sice vyčerpávající, ale výhled za tu námahu rozhodně stál. Celá trasa od Cikháje až k pramenům a památníkům nabízí krásné prostředí a kousek historie v podobě partyzánských úkrytů. Pokud hledáš klid a čistou přírodu Vysočiny, je tato oblast s přespáním pod širákem (nebo v hamace) sázkou na jistotu.'
       }
     ],
     chips: [
@@ -449,12 +449,12 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Jeden den v Súľovských skalách, který byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky skal, hradů a panoramatických vyhlídek. I když vás občas čeká prudší stoupání nebo kluzký terén, každý metr cesty stojí za to. Pokud hledáte místo, kde se snoubí trocha dobrodružství s neuvěřitelnou estetickou krásou, slovenské Súľovky jsou jasnou volbou. Rozhodně doporučujeme neskončit jen u hradu, ale dojít až na Štefánikovu vyhlídku – neprohloupíte.'
+        description: 'Jeden den v Súľovských skalách, který byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky skal, hradů a panoramatických vyhlídek. I když tě občas čeká prudší stoupání nebo kluzký terén, každý metr cesty stojí za to. Pokud hledáš místo, kde se snoubí trocha dobrodružství s neuvěřitelnou estetickou krásou, slovenské Súľovky jsou jasnou volbou. Rozhodně doporučujeme neskončit jen u hradu, ale dojít až na Štefánikovu vyhlídku – neprohloupíš.'
       }
     ],
     chips: [
       { icon: 'mdi-walk', type: 'vzdalenost', text: '21,65 km' },
-      { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'Obtížná' },
+      { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'Náročná' },
       { icon: 'mdi-arrow-top-right', type: 'nastoupano', text: '1386 m' },
       { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '741 m n.m.' },
       { icon: 'mdi-elevation-decline', type: 'nejnizsi-bod', text: '324 m n.m.' },
@@ -505,7 +505,7 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Jeden den v NPR Strážov, který byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky jeskyní, divokých vodopádů a panoramatických vyhlídek. I když vás občas čeká prudší stoupání mimo značku nebo kluzký terén plný prachu, každý metr cesty stojí za to. Pokud hledáte místo, kde se snoubí trocha dobrodružství s neuvěřitelnou estetickou krásou, slovenské Strážovské vrchy jsou jasnou volbou. Rozhodně doporučujeme neskončit jen v údolí, ale vystoupat až na samotný vrchol Strážov – neprohloupíte.'
+        description: 'Jeden den v NPR Strážov, který byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky jeskyní, divokých vodopádů a panoramatických vyhlídek. I když tě občas čeká prudší stoupání mimo značku nebo kluzký terén plný prachu, každý metr cesty stojí za to. Pokud hledáš místo, kde se snoubí trocha dobrodružství s neuvěřitelnou estetickou krásou, slovenské Strážovské vrchy jsou jasnou volbou. Rozhodně doporučujeme neskončit jen v údolí, ale vystoupat až na samotný vrchol Strážov – neprohloupíš.'
       }
     ],
     chips: [
@@ -563,7 +563,7 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Víkendový výsadek v NPR Divoká Oslava byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky divokých říčních údolí, skalních vyhlídek a historie skryté v lesích. I když vás v létě prověří extrémní teploty, náročné profily tratě nebo strmá stoupání na závěr, každý metr cesty stojí za to. Pokud hledáte místo, kde se snoubí trocha dobrodružství s estetickou krásou moravské přírody, údolí Oslavy je jasnou volbou. Rozhodně doporučuji toto magické místo navštívit také na podzim, kdy celá rezervace hraje neuvěřitelnými barvami.'
+        description: 'Víkendový výsadek v NPR Divoká Oslava byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky divokých říčních údolí, skalních vyhlídek a historie skryté v lesích. I když tě v létě prověří extrémní teploty, náročné profily tratě nebo strmá stoupání na závěr, každý metr cesty stojí za to. Pokud hledáš místo, kde se snoubí trocha dobrodružství s estetickou krásou moravské přírody, údolí Oslavy je jasnou volbou. Rozhodně doporučuji toto magické místo navštívit také na podzim, kdy celá rezervace hraje neuvěřitelnými barvami.'
       }
     ],
     chips: [
@@ -619,7 +619,7 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Víkend ve Vizovické vrchovině, který byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky dalekých výhledů, pohody v hamakách a čisté, klidné přírody. I když vás občas potká přeháňka nebo musíte narychlo měnit místo na spaní, každý metr cesty stojí za to. Pokud hledáte místo, kde se snoubí trocha dobrodružství s relaxací a zajímavými zastávkami, kopce nad Luhačovicemi jsou jasnou volbou. Rozhodně doporučujeme neskončit jen ve městě u kolonády, ale vystoupat na okolní hřebeny – neprohloupíte.'
+        description: 'Víkend ve Vizovické vrchovině, který byl nabitý zážitky od začátku až do konce. Je to lokalita pro všechny milovníky dalekých výhledů, pohody v hamakách a čisté, klidné přírody. I když tě občas potká přeháňka nebo musíš narychlo měnit místo na spaní, každý metr cesty stojí za to. Pokud hledáš místo, kde se snoubí trocha dobrodružství s relaxací a zajímavými zastávkami, kopce nad Luhačovicemi jsou jasnou volbou. Rozhodně doporučujeme neskončit jen ve městě u kolonády, ale vystoupat na okolní hřebeny – neprohloupíš.'
       }
     ],
     chips: [
@@ -682,7 +682,7 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Vysokohorský výsadek na Priečne sedlo přes Téryho a Zbojnickou chatu byl nabitý zážitky od prvního do posledního metru. Je to trasa pro zkušenější turisty, kteří se nebojí náročných profilů, expozice na řetězech a pořádné porce nastoupaných výškových metrů. Přestože vás prověří studený horský vítr a náročný kamenitý terén, odměna v podobě divokých vodopádů, horských ples a neopakovatelných výhledů z hřebenů Tater za každou kapku potu rozhodně stojí. Tato klasika zůstává jedním z nejkrásnějších a nejrozmanitějších okruhů, které lze ve Vysokých Tatrách absolvovat.'
+        description: 'Vysokohorský výsadek na Priečne sedlo přes Téryho a Zbojnickou chatu byl nabitý zážitky od prvního do posledního metru. Je to trasa pro zkušenější turisty, kteří se nebojí náročných profilů, expozice na řetězech a pořádné porce nastoupaných výškových metrů. Přestože tě prověří studený horský vítr a náročný kamenitý terén, odměna v podobě divokých vodopádů, horských ples a neopakovatelných výhledů z hřebenů Tater za každou kapku potu rozhodně stojí. Tato klasika zůstává jedním z nejkrásnějších a nejrozmanitějších okruhů, které lze ve Vysokých Tatrách absolvovat.'
       }
     ],
     chips: [
@@ -914,7 +914,7 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Tento podzimní výsadek do Zlatých hor je skvělou volbou pro každého, kdo hledá spojení bohaté historie, tichých smrkových lesů a zálesácké pohody. Nabízí unikátní náhled do starých důlních děl, bohaté houbařské úlovky i neopakovatelnou atmosféru mlžného rána v hamace. Přestože tělo po náročném stoupání cítí únavu, večerní vaření u hamak a čerstvý horský vzduch vám všechno okamžitě vynahradí.'
+        description: 'Tento podzimní výsadek do Zlatých hor je skvělou volbou pro každého, kdo hledá spojení bohaté historie, tichých smrkových lesů a zálesácké pohody. Nabízí unikátní náhled do starých důlních děl, bohaté houbařské úlovky i neopakovatelnou atmosféru mlžného rána v hamace. Přestože tělo po náročném stoupání cítí únavu, večerní vaření u hamak a čerstvý horský vzduch ti všechno okamžitě vynahradí.'
       }
     ],
     chips: [
@@ -972,7 +972,7 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Tento podzimní přechod Vizovických vrchů a Pulčínských skal je perfektní volbou pro každého, kdo hledá rozmanitou lesní turistiku, skalní výstupy a čundráckou pohodu. Nabízí krásné pískovcové labyrinty, parádní rána v hamakách i neopakovatelné podzimní výhledy do krajiny. I když kopce prověří vaše síly, syrová krása přírody v barvách podzimu vám veškerou námahu bohatě vynahradí.'
+        description: 'Tento podzimní přechod Vizovických vrchů a Pulčínských skal je perfektní volbou pro každého, kdo hledá rozmanitou lesní turistiku, skalní výstupy a čundráckou pohodu. Nabízí krásné pískovcové labyrinty, parádní rána v hamakách i neopakovatelné podzimní výhledy do krajiny. I když kopce prověří tvoje síly, syrová krása přírody v barvách podzimu ti veškerou námahu bohatě vynahradí.'
       }
     ],
     chips: [
@@ -1012,7 +1012,7 @@ const trips = [
           '<b>Javorek – start trasy a dřevěná socha „kluka a holky“</b>',
           '<b>Vrchol Prosíčka (748 m n. m.) – Přírodní památka Prosíčka</b>',
           '<b>Skála Prosíčka (732 m n. m.) – skalní vyhlídka s křížem a výhledem do kraje</b>',
-          '<b>Jimramov – brouk na zdi na počest Jana Karafiáta a strašidelná ulice (tu necháváme objevit vám)</b>',
+          '<b>Jimramov – brouk na zdi na počest Jana Karafiáta a strašidelná ulice (tu necháváme objevit tobě)</b>',
           '<b>Studánka v Hoře (558 m n. m.) – studánka přímo na žluté turistické značce</b>',
           '<b>Smutná skála (637 m n. m.) – skála se smutným výhledem, jak název napovídá</b>',
           '<b>Pavlův kopec (714 m n. m.) – místo našeho bivaku s výhledem do tří stran</b>',
@@ -1031,7 +1031,7 @@ const trips = [
       },
       {
         title: 'Shrnutí',
-        description: 'Tento zimní výsadek přes Prosíčka na Štarkov je skvělou volbou pro každého, kdo hledá kratší, ale atmosférickou trasu se skalními vyhlídkami, zasněženými lesy a kouskem historie. Nabízí výhledy ze skály s křížem, procházku malebným Jimramovem, zříceninu hradu na Štarkově i neopakovatelné ráno v hamace s východem slunce nad Vysočinou. A pokud chcete vidět, jak to tu vypadá v létě, mrkněte na Defovo video z této oblasti natočené před šesti lety.'
+        description: 'Tento zimní výsadek přes Prosíčka na Štarkov je skvělou volbou pro každého, kdo hledá kratší, ale atmosférickou trasu se skalními vyhlídkami, zasněženými lesy a kouskem historie. Nabízí výhledy ze skály s křížem, procházku malebným Jimramovem, zříceninu hradu na Štarkově i neopakovatelné ráno v hamace s východem slunce nad Vysočinou. A pokud chceš vidět, jak to tu vypadá v létě, mrkněte na Defovo video z této oblasti natočené před šesti lety.'
       }
     ],
     chips: [

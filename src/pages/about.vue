@@ -49,7 +49,7 @@
     <!-- V ČÍSLECH -->
     <section class="block numbers" aria-labelledby="v-cislech">
       <h4 id="v-cislech" class="mb-2">Výpravy na webu v číslech</h4>
-      <p class="intro mb-6">Každou z nich najdeš v Našich trasách i s mapou.</p>
+      <p class="intro mb-6">Každou z nich najdeš v Našich trasách.</p>
       <dl class="numbers-grid">
         <div v-for="item in numbers" :key="item.label">
           <dt>{{ item.label }}</dt>
@@ -96,6 +96,16 @@
 
 <script>
 import spolecnaImage from '@/assets/spolecna.webp';
+import { getTripStats } from '@/data/vypravy.js';
+
+// Česká čísla: mezera po tisících, desetinná čárka a pořádné minus
+const format = value => value.toLocaleString('cs-CZ', { maximumFractionDigits: 1 }).replace('-', '−');
+const withPlace = (label, place) => place ? `${label} (${place})` : label;
+
+function tripWord(count) {
+  if (count === 1) return 'výprava';
+  return count >= 2 && count <= 4 ? 'výpravy' : 'výprav';
+}
 
 export default {
   name: 'About',
@@ -132,14 +142,6 @@ export default {
         }
       ],
 
-      // Součet výprav z trasy-tipy.vue (stav: 18 výprav). Po přidání nové výpravy uprav počet a kilometry.
-      numbers: [
-        { value: '18', label: 'výprav' },
-        { value: '388 km', label: 'pěšky' },
-        { value: '2 494 m', label: 'nejvýš, na Kriváni' },
-        { value: '−12,4 °C', label: 'nejstudenější noc, v\u00a0Chřibech' }
-      ],
-
       values: [
         {
           icon: 'mdi-hiking',
@@ -158,6 +160,18 @@ export default {
         }
       ]
     };
+  },
+  computed: {
+    // Počítá se samo z výprav v src/data/vypravy.js, tady se nic neupravuje
+    numbers() {
+      const { count, distance, highest, coldest } = getTripStats();
+      return [
+        { value: format(count), label: tripWord(count) },
+        { value: `${format(Math.round(distance))} km`, label: 'pěšky' },
+        highest && { value: `${format(highest.value)} m`, label: withPlace('nejvyšší bod', highest.place) },
+        coldest && { value: `${format(coldest.value)} °C`, label: withPlace('nejstudenější noc', coldest.place) }
+      ].filter(Boolean);
+    }
   }
 };
 </script>

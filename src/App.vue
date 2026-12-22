@@ -141,23 +141,30 @@ html.header-collapsed .mobile-drawer{
   z-index: 2000;
 }
 
+/* Odsazení obsahu pod pevnou hlavičkou. Hodnoty musí odpovídat výšce .banner v Header.vue,
+   zbylých 40 px za menu přidává Vuetify samo. Při změně banneru uprav obojí. */
 .main-content{
-  margin-top: 360px;      /* výška headeru */
+  margin-top: 360px;
 }
 
 @media (max-width: 1264px) {
   .main-content{
-    margin-top: 400px;
+    margin-top: 320px;
   }
 }
 @media (max-width: 960px) {
   .main-content{
-    margin-top: 350px;
+    margin-top: 260px;
   }
 }
 @media (max-width: 600px) {
   .main-content{
-    margin-top: 300px;
+    margin-top: 200px;
+  }
+}
+@media (max-width: 400px) {
+  .main-content{
+    margin-top: 160px;
   }
 }
 

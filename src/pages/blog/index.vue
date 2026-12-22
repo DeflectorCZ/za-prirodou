@@ -23,6 +23,7 @@
             class="tile"
             rounded="xl"
             width="420"
+            max-width="100%"
             elevation="6"
             @click="go(item.href)"
             role="button"

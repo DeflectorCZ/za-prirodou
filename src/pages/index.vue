@@ -82,7 +82,7 @@
       <p class="lead text-center mb-6">Kde jsme byli naposledy a jak to tam vypadalo.</p>
 
       <v-row>
-        <v-col v-for="trip in trips" :key="trip.title" cols="12" md="4">
+        <v-col v-for="trip in trips" :key="trip.id" cols="12" md="4">
           <v-card to="/trasy-tipy" class="trip-card h-100" rounded="xl" elevation="4">
             <div class="trip-head">
               <span class="trip-emoji" aria-hidden="true">{{ trip.emoji }}</span>
@@ -95,9 +95,9 @@
             </div>
             <p class="trip-text">{{ trip.text }}</p>
             <div class="trip-stats">
-              <span><v-icon icon="mdi-map-marker-distance" size="16" class="mr-1" />{{ trip.distance }}</span>
-              <span><v-icon icon="mdi-gauge" size="16" class="mr-1" />{{ trip.difficulty }}</span>
-              <span><v-icon icon="mdi-image-filter-hdr" size="16" class="mr-1" />{{ trip.maxAltitude }}</span>
+              <span v-if="trip.distance"><v-icon icon="mdi-map-marker-distance" size="16" class="mr-1" />{{ trip.distance }}</span>
+              <span v-if="trip.difficulty"><v-icon icon="mdi-gauge" size="16" class="mr-1" />{{ trip.difficulty }}</span>
+              <span v-if="trip.maxAltitude"><v-icon icon="mdi-image-filter-hdr" size="16" class="mr-1" />{{ trip.maxAltitude }}</span>
             </div>
           </v-card>
         </v-col>
@@ -167,6 +167,7 @@
 
 <script>
 import logo from '@/assets/deflector_logo.png'
+import { getLatestTrips } from '@/data/vypravy.js'
 
 export default {
   data() {
@@ -232,36 +233,8 @@ export default {
         description: 'Můj pohled na to, co je to bushcraft. Úvod do celé problematiky pro každého, kdo s pobytem v lese začíná.'
       },
 
-      // Tři nejnovější výpravy ze stránky Naše trasy. Při nové výpravě přidej záznam nahoru a poslední smaž.
-      trips: [
-        {
-          emoji: '❄️',
-          title: 'Přes Prosíčka na Štarkov',
-          region: 'Vysočina',
-          text: 'Dvoudenní zimní výsadek do Žďárských vrchů. Deset centimetrů prašanu, skalní vyhlídky a první pořádně mrazivá noc v hamakách.',
-          distance: '20,17 km',
-          difficulty: 'Střední',
-          maxAltitude: '748 m n. m.'
-        },
-        {
-          emoji: '🍂',
-          title: 'Vizovické vrchy a Beskydy',
-          region: 'Valašsko',
-          text: 'Podzimní výsadek z Lužné. Pískovcové labyrinty, vyhlídky na hřebenech a bivak na tichém místě.',
-          distance: '24,99 km',
-          difficulty: 'Střední',
-          maxAltitude: '781 m n. m.'
-        },
-        {
-          emoji: '⛏️',
-          title: 'Štoly, mlha a houbařský ráj',
-          region: 'Severní Morava',
-          text: 'Zlaté hory na podzim. Historické štoly ze 16. století, Černé jezero, vyhlídky a houbařské žně.',
-          distance: '19,95 km',
-          difficulty: 'Střední',
-          maxAltitude: '978 m n. m.'
-        }
-      ],
+      // Tři nejnovější výpravy, berou se samy ze src/data/vypravy.js
+      trips: getLatestTrips(3),
 
       // Články z blogu, nejnovější nahoře.
       posts: [

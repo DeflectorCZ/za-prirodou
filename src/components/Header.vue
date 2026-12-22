@@ -107,7 +107,7 @@
 </template>
 
 <script>
-import banner from '@/assets/banner.png';
+import banner from '@/assets/banner-styl.webp';
 import { ref } from "vue";
 
 

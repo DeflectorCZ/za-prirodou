@@ -70,6 +70,13 @@ const pages = [
     image: 'vzdelavani.jpg'
   },
   {
+    path: '/priroda/vzdelavani/okultni-srazky',
+    title: 'Okultní srážky: jak les chytá vodu z mlhy',
+    description: 'Neprší, a stejně ti v lese kape za krk. Jak stromy vyčešou vodu z mlhy, kolik jí za rok zachytí hektar lesa a kdo to umí nejlíp.',
+    image: 'okultni-srazky.jpg',
+    article: true
+  },
+  {
     path: '/blog',
     title: 'Blog o bushcraftu a spaní venku',
     description: 'Tipy a zkušenosti z bushcraftu a pobytu venku. Co bychom rádi věděli, když jsme sami začínali.',

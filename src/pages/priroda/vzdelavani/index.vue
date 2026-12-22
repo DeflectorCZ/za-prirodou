@@ -18,7 +18,7 @@
     <section class="items" aria-label="Přehled videí">
       <v-row>
         <v-col v-for="topic in topics" :key="topic.id" cols="12" sm="6" md="4">
-          <v-card tag="button" type="button" class="item-card h-100" rounded="xl" elevation="3" @click="open(topic)">
+          <v-card v-bind="cardProps(topic)" class="item-card h-100" rounded="xl" elevation="3">
             <div class="item-img">
               <v-img :src="`https://i.ytimg.com/vi/${topic.videoId}/hqdefault.jpg`" :aspect-ratio="16 / 9" cover />
               <v-icon icon="mdi-play-circle" size="44" class="item-play" />
@@ -90,8 +90,16 @@ import VideoPlayer from '@/components/VideoPlayer.vue'
     text      delší text do okna pod video, každý odstavec zvlášť
     videoId   část adresy YouTube za "v="
     quiz      true u poznávaček
+    to        nepovinné: adresa vlastní stránky. Karta pak vede na ni a text se nevyplňuje.
 */
 const topics = [
+  {
+    id: 'okultni-srazky',
+    title: 'Déšť, co nepadá z mraků',
+    summary: 'Jak les vyčesá vodu z mlhy a kolik jí za rok zachytí.',
+    videoId: 'immqKCTQs4s',
+    to: '/priroda/vzdelavani/okultni-srazky'
+  },
   {
     id: 'sekvoje',
     title: 'Sekvojový lesopark',
@@ -182,9 +190,14 @@ export default {
   mounted() {
     // Přímý odkaz na jedno video, třeba /priroda/vzdelavani?otevrit=letokruhy
     const linked = topics.find((topic) => topic.id === this.$route.query.otevrit)
-    if (linked) this.open(linked)
+    if (linked?.to) this.$router.replace(linked.to)
+    else if (linked) this.open(linked)
   },
   methods: {
+    // Téma s vlastní stránkou je odkaz, ostatní otevřou okno s videem
+    cardProps(topic) {
+      return topic.to ? { to: topic.to } : { tag: 'button', type: 'button', onClick: () => this.open(topic) }
+    },
     open(topic) {
       this.selected = topic
       this.dialog = true
@@ -312,6 +325,11 @@ export default {
   .item-img :deep(.v-img) {
     height: 100%;
     min-height: 122px;
+  }
+
+  /* Náhled z YouTube má nahoře a dole černé pruhy, zvětšením se schovají */
+  .item-img :deep(.v-img__img) {
+    transform: scale(1.35);
   }
 
   .item-body {

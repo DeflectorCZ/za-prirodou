@@ -182,7 +182,7 @@ export default {
           icon: 'mdi-school-outline',
           title: 'Vzdělávání o přírodě',
           text: 'Zajímavosti a videa o tom, jak les funguje a co se z něj dá vyčíst.',
-          tags: ['Letokruhy', 'Doupné stromy', 'Sukcese', 'Narušení', 'Sekvoje u Brna'],
+          tags: ['Voda z mlhy', 'Letokruhy', 'Doupné stromy', 'Sukcese', 'Narušení', 'Sekvoje u Brna'],
           cta: 'Dozvědět se víc'
         }
       ],

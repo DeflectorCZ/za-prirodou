@@ -4,7 +4,7 @@
       <v-row class="footer-row" justify="space-between" align="center" no-gutters>
         <div class="d-flex align-center text-caption font-weight-medium">
           <v-toolbar-title class="clickable toolbar-title">
-            Copyright © 2025 by Deflector
+            Copyright © {{ year }} by Deflector
           </v-toolbar-title>
         </div>
 
@@ -25,6 +25,11 @@
     </v-container>
   </v-app-bar>
 </template>
+
+<script setup>
+// Rok v patičce se mění sám
+const year = new Date().getFullYear()
+</script>
 
 <style scoped>
 

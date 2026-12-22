@@ -94,8 +94,8 @@
         <v-list-item to="/" title="Úvod" @click="drawer = false" />
         <v-list-item to="/about" title="O nás" @click="drawer = false" />
         <v-list-item to="/bushcraft" title="Bushcraft" @click="drawer = false" />
-        <v-list-item to="/trasy-tipy" title="Trasy & tipy" @click="drawer = false" />
-        <v-list-item to="/vybava" title="Moje výbava" @click="drawer = false" />
+        <v-list-item to="/trasy-tipy" title="Naše trasy" @click="drawer = false" />
+        <v-list-item to="/vybava" title="Výbava" @click="drawer = false" />
         <v-list-item to="/priroda" title="Příroda" @click="drawer = false" />
         <v-list-item to="/recenze" title="Recenze výbavy" @click="drawer = false" />
         <v-list-item to="/blog" title="Blog" @click="drawer = false" />

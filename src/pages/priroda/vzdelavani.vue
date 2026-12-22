@@ -71,26 +71,26 @@ export default {
           }
         },
         {
-          title: "Poznávačka - listnaté stromy",
-          description: "Co si takhle vyzkoušet, zda poznáte některé z našich běžně rozšířených druhů listnatých stromů? :-) Pro zdatnější determinátory mám na konec i několik méně známých druhů :-) Každý si to může vyzkoušet a kdo nebude chtít, tak se alespoň může podívat na to, co u nás všechno roste :-).",
+          title: "Poznávačka listnatých stromů",
+          description: "Co si takhle vyzkoušet, jestli poznáš některé z našich běžně rozšířených druhů listnatých stromů? :-) Pro zdatnější determinátory mám na konec i několik méně známých druhů :-) Každý si to může vyzkoušet a kdo nebude chtít, tak se alespoň může podívat na to, co u nás všechno roste :-).",
           videoItem: {
-            title: "Poznávačka - listnaté stromy",
+            title: "Poznej 25 druhů listnáčů",
             description: "",
             href: "https://www.youtube.com/watch?v=HsSMggVVL7g",
           }
         },
         {
-          title: "Poznávačka Jehličnanů",
-          description: "Co si takhle vyzkoušet, zda poznáte některé z našich běžně rozšířených druhů jehličnatých stromů? :-) Nebojte, nebudou to nijak zvláště těžké druhy k určení (až na 4 výjimky :-) ) a se všemi se můžeme v našich lesích potkat :-) Každý si to může vyzkoušet a kdo nebude chtít, tak se alespoň může podívat na to, co u nás všechno roste :-)",
+          title: "Poznávačka jehličnanů",
+          description: "Co si takhle vyzkoušet, jestli poznáš některé z našich běžně rozšířených druhů jehličnatých stromů? :-) Neboj, nebudou to nijak zvláště těžké druhy k určení (až na 4 výjimky :-) ) a se všemi se můžeme v našich lesích potkat :-) Každý si to může vyzkoušet a kdo nebude chtít, tak se alespoň může podívat na to, co u nás všechno roste :-)",
           videoItem: {
-            title: "Poznejte 11 druhů jehličnanů",
+            title: "Poznej 11 druhů jehličnanů",
             description: "",
-            href: " https://www.youtube.com/watch?v=6o1TNVGPnX0&pp=2AYD",
+            href: "https://www.youtube.com/watch?v=6o1TNVGPnX0&pp=2AYD",
           }
         },
         {
           title: "Letokruhy",
-          description: "Letokruh je přírůstek dřeva vytvořený kambiem v průběhu jednoho vegetačního období. Jeden letokruh odpovídá jednomu vegetačnímu období. V našich oblastech je to jeden přírůstek (letokruh) během jednoho roku. Proto počet letokruhů na radiálním řezu (poloměrový řez) odpovídá stáří stromu. Podle počtu letokruhů se dá určit přibližné stáří stromu. Na pařezu lze pomocí nich také určit jih nebo sever. Letokruhy se zabývá vědní obor dendrochronologie, který využívá nepravidelností letokruhů, způsobených zejména odlišným chodem počasí v různých letech k určování doby, z níž dřevo pochází.",
+          description: "Letokruh je přírůstek dřeva vytvořený kambiem v průběhu jednoho vegetačního období. Jeden letokruh odpovídá jednomu vegetačnímu období. V našich oblastech je to jeden přírůstek (letokruh) během jednoho roku. Proto počet letokruhů na radiálním řezu (poloměrový řez) odpovídá stáří stromu. Podle počtu letokruhů se dá určit přibližné stáří stromu. Letokruhy se zabývá vědní obor dendrochronologie, který využívá nepravidelností letokruhů, způsobených zejména odlišným chodem počasí v různých letech k určování doby, z níž dřevo pochází.",
           videoItem: {
             title: "Letokruhy",
             description: "",
@@ -98,30 +98,21 @@ export default {
           }
         },
         {
-          title: "Ekologická Sukcese",
-          description: "Krátký přehled ekologické sukcese v praxi. Zaměřil jsem se na to, jak se krajina postupně mění, jaké druhy rostlin a živočichů se objevují v jednotlivých fázích a proč je tento proces klíčový pro obnovu přírody. Ukazuju rozdíly mezi primární a sekundární sukcesí, roli půdních organismů, pionýrských druhů i stabilních ekosystémů. Níže najdeš video s reálnými ukázkami z terénu, vizuálními příklady jednotlivých stádií a mými postřehy z pozorování.",
+          title: "Ekologická sukcese",
+          description: "Krátký přehled ekologické sukcese v praxi. Zaměřil jsem se na to, jak se krajina postupně mění, jaké druhy rostlin a živočichů se objevují v jednotlivých fázích a proč je tento proces klíčový pro obnovu přírody. Ukazuju rozdíly mezi primární a sekundární sukcesí, roli půdních organismů, pionýrských druhů i stabilních ekosystémů. Ve videu najdeš ukázky z terénu, příklady jednotlivých stádií a moje postřehy z pozorování.",
           videoItem: {
-            title: "Ekologická Sukcese",
+            title: "Ekologická sukcese",
             description: "",
             href: "https://www.youtube.com/watch?v=g6E_0hB_5Pc&pp=2AYB",
           }
         },
         {
           title: "Sekvojový lesopark",
-          description: "Kousek za Brnem se ukrývá nádherný sekvojový lesopark plný tajemných zákoutí, který rozhodně stojí za návštěvu. V tomto videu vás tam vezmu na prohlídku s průvodcem, díky kterému zjistíte, že les není jen tichým souborem kmenů, ale fascinujícím živým organismem.",
+          description: "Kousek za Brnem se ukrývá nádherný sekvojový lesopark plný tajemných zákoutí, který rozhodně stojí za návštěvu. V tomhle videu tě tam vezmu na prohlídku s průvodcem, díky kterému zjistíš, že les není jen tichým souborem kmenů, ale fascinujícím živým organismem.",
           videoItem: {
-            title: "O Sekvojovcích",
+            title: "O sekvojovcích",
             description: "",
             href: "https://www.youtube.com/watch?v=RziSD9M_wCw",
-          }
-        },
-        {
-          title: "Poznávačka listnatých stromů",
-          description: "Co si takhle po delší době vyzkoušet, zda poznáte některé z našich běžně rozšířených druhů listnatých stromů? :-) Pro zdatnější determinátory mám na konec i několik méně známých druhů :-) Každý si to může vyzkoušet a kdo nebude chtít, tak se alespoň může podívat na to, co u nás všechno roste :-)",
-          videoItem: {
-            title: "Poznejte 25 druhů listnáčů",
-            description: "",
-            href: "https://www.youtube.com/watch?v=HsSMggVVL7g&t",
           }
         },
       ]

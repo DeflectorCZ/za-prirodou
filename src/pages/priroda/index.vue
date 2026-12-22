@@ -137,7 +137,7 @@
 
 <script>
 import bylinkyImage from "@/assets/sekce-rostliny.jpg";
-import vzdelavaniImage from "@/assets/sekce-vzdelavani.png";
+import vzdelavaniImage from "@/assets/sekce-vzdelavani.jpg";
 
 const quizzes = [
   {

@@ -1,235 +1,72 @@
 <template>
-  <v-container>
-    <v-row >
-      <v-col cols="12" class="d-flex justify-end">
-        <v-btn variant="text" @click="GoBack" class="button-back">
-          ← Zpět
-        </v-btn>
-      </v-col>
-    </v-row>
-    <br>
-    <br>
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>
-          Správný výběr místa pro tábor je klíčovým krokem při pobytu v přírodě. Ovlivňuje
-          bezpečnost, komfort a celkový zážitek. Bushcraft není jen o improvizaci, ale také o
-          znalosti prostředí a schopnosti využít jeho výhody. Při volbě lokality je nutné zohlednit
-          řadu faktorů – od orientace na světové strany až po typ vegetace a nadmořskou
-          výšku.
-          <br>
-          <br>
-          <b>Pojďme na to:</b>
+  <ArticleLayout slug="03-pristresek">
+    <p>Správné místo pro tábor rozhoduje o bezpečnosti, pohodlí i o tom, jaký zážitek si z lesa odneseš. Bushcraft není jen o improvizaci, ale taky o tom, že znáš prostředí a umíš využít jeho výhody. Projdi si osm věcí, na které se při výběru dívat.</p>
 
-        </p>
-        <br>
-      </v-col>
-    </v-row>
+    <h5>1) Orientace na světové strany 🧭</h5>
+    <ul>
+      <li><strong>Slunce:</strong> Přístřešek natoč tak, aby tě ranní slunce zahřálo, ale odpolední nepřehřívalo. Ideální je mít otevřenou stranu na východ.</li>
+      <li><strong>Vítr:</strong> Sleduj, odkud většinou fouká, a přístřešek postav zadní částí proti větru. Budeš líp chráněný.</li>
+      <li><strong>Přírodní znamení:</strong> Bez kompasu ti světové strany napoví poloha slunce. Mech na stromech ber s rezervou, roste tam, kde je vlhko, ne jen na severu.</li>
+    </ul>
 
-    <!-- SEKCE 1 -->
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>1) Orientace na světové strany 🧭</h4>
-      </v-col>
-    </v-row>
+    <h5>2) Voda 💧</h5>
+    <ul>
+      <li><strong>Dostupnost:</strong> Zdroj vody poblízku potřebuješ na pití, vaření i hygienu.</li>
+      <li><strong>Bezpečná vzdálenost:</strong> Tábor měj alespoň 50–100 metrů od vody. Snížíš riziko záplav, vlhkosti a hmyzu.</li>
+      <li><strong>Kvalita vody:</strong> Vyhni se stojatým vodám, lepší jsou potoky nebo prameny.</li>
+    </ul>
 
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Slunce: Přístřeší orientujte tak, aby ranní slunce poskytlo teplo, ale odpolední slunce vás nepřehřívalo. Ideální je mít otevřenou stranu směrem na východ.</p>
+    <h5>3) Terén ⛰️</h5>
+    <ul>
+      <li><strong>Rovný povrch:</strong> Přístřešek se na něm líp staví a líp se na něm spí.</li>
+      <li><strong>Odvodnění:</strong> Vyhni se údolím, prohlubním a místům, kde se drží voda.</li>
+      <li><strong>Stabilita:</strong> Netáboř na sypkém svahu ani pod skalním převisem, kde hrozí sesuv.</li>
+    </ul>
 
-        <p>👉 Vítr: Sledujte směr převládajícího větru. Přístřeší stavte tak, aby zadní část byla proti větru, čímž zvýšíte ochranu.</p>
+    <h5>4) Vegetace 🌿</h5>
+    <ul>
+      <li><strong>Stromy:</strong> Chrání před větrem i sluncem, ale vyhni se nemocným a suchým, mohly by spadnout.</li>
+      <li><strong>Keře a tráva:</strong> Hustá vegetace může znamenat vlhkost a hmyz.</li>
+      <li><strong>Jedovaté rostliny:</strong> Nauč se poznat druhy, které můžou být nebezpečné.</li>
+    </ul>
 
-        <p>👉 Přírodní znamení: Mech na stromech, hustota vegetace či stopy slunce pomohou určit světové strany bez kompasu.</p>
-        <br>
-      </v-col>
-    </v-row>
+    <h5>5) Podklad 🪨</h5>
+    <ul>
+      <li><strong>Suchý a pevný:</strong> Ideální je lesní půda s jehličím nebo listím, která izoluje od chladu.</li>
+      <li><strong>Bez kamenů a kořenů:</strong> Záda ti ráno poděkují.</li>
+      <li><strong>Izolace:</strong> Na vlhký podklad dej vrstvu větví, listí nebo tarp.</li>
+    </ul>
 
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>2) Voda 💧</h4>
-      </v-col>
-    </v-row>
+    <h5>6) Nadmořská výška 📈</h5>
+    <ul>
+      <li><strong>Střední polohy:</strong> Vyhni se vrcholům (silný vítr) i údolím (vlhkost, chlad).</li>
+      <li><strong>Teplota:</strong> Čím výš jsi, tím větší je zima. Podle toho si vezmi výbavu.</li>
+    </ul>
 
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Dostupnost: Blízkost zdroje vody je zásadní pro pití, vaření a hygienu.</p>
+    <h5>7) Skrytost a bezpečnost 🕵️</h5>
+    <ul>
+      <li><strong>Nenápadné místo:</strong> Tábor měj z dohledu cest a frekventovaných tras, ať nikoho nerušíš a nikdo neruší tebe.</li>
+      <li><strong>Přístupnost:</strong> Zvaž, jestli se odtud v případě nouze rychle dostaneš.</li>
+      <li><strong>Zvířata:</strong> Vyhni se místům s čerstvými stopami velkých zvířat.</li>
+    </ul>
 
-        <p>👉 Bezpečná vzdálenost: Tábor by měl být alespoň 50–100 metrů od vody, aby se minimalizovalo riziko záplav, vlhkosti a hmyzu.</p>
+    <h5>8) Další faktory 📌</h5>
+    <ul>
+      <li><strong>Materiál v okolí:</strong> Dostatek dřeva na oheň a stavbu přístřešku.</li>
+      <li><strong>Počasí:</strong> Sleduj předpověď a vyhni se místům, kde hrozí záplavy nebo silný vítr.</li>
+      <li><strong>Pravidla a zákony:</strong> Vždy respektuj místní předpisy. Kde se smí spát a rozdělat oheň, najdeš v článku <router-link to="/blog/01-pobyt">Pobyt a spaní v přírodě legálně</router-link>.</li>
+    </ul>
 
-        <p>👉 Kvalita vody: Vyhýbejte se stojatým vodám, preferujte potoky nebo prameny.</p>
-        <br>
-        
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>3) Terén ⛰️</h4>
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Rovný povrch: Usnadňuje stavbu přístřeší a zajišťuje pohodlný spánek.</p>
-
-        <p>👉 Odvodnění: Vyhněte se údolím, prohlubním a místům, kde se hromadí voda.</p>
-
-        <p>👉 Stabilita: Nepokládejte tábor na sypký svah nebo pod skalní převis, kde hrozí sesuv.</p>
-        <br>
-
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>4) Vegetace 🌿</h4>
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Stromy: Poskytují ochranu před větrem a sluncem, ale vyhněte se nemocným nebo suchým stromům (riziko pádu).</p>
-
-        <p>👉 Keře a tráva: Hustá vegetace může znamenat vlhkost a hmyz.</p>
-
-        <p>👉 Jedovaté rostliny: Naučte se rozpoznat druhy, které mohou být nebezpečné.</p>
-        <br>
-
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>5) Podklad 🪨</h4>
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Suchý a pevný: Ideální je lesní půda s jehličím nebo listím, která izoluje od chladu.</p>
-
-        <p>👉 Vyhněte se kamenům a kořenům: Zajistí pohodlný spánek.</p>
-
-        <p>👉 Izolace: V případě vlhkého podkladu použijte vrstvu větví, listí nebo tarp.</p>
-        <br>
-
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>6) Nadmořská výška 📈</h4>
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Střední polohy: Vyhněte se vrcholům (silný vítr) i údolím (vlhkost, chlad).</p>
-
-        <p>👉 Teplota: Vyšší nadmořská výška znamená nižší teploty, což ovlivňuje vybavení.</p>
-        <br>
-
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>7) Skrytost a bezpečnost 🕵️</h4>
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Nenápadné místo: Tábor by měl být skrytý před cestami a frekventovanými trasami, aby se minimalizovalo rušení.</p>
-
-        <p>👉 Přístupnost: Zvažte, zda místo umožňuje rychlý únik v případě nouze.</p>
-
-        <p>👉 Zvířata: Vyhněte se místům s čerstvými stopami velkých zvířat.</p>
-        <br>
-
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8" style="margin-top: 50px">
-      <v-col cols="12" class="d-flex justify-center">
-        <h4>8) Další faktory️ 📌</h4>
-      </v-col>
-    </v-row>
-
-    <v-row justify="center" class="mb-8">
-      <v-col cols="12" lg="10" >
-        <p>👉 Materiál v okolí: Dostatek dřeva na oheň a stavbu přístřeší.</p>
-
-        <p>👉 Povětrnostní podmínky: Sledujte předpověď počasí, vyhněte se místům ohroženým záplavami nebo silným větrem.</p>
-
-        <p>👉 Pravidla a zákony: Vždy respektujte místní předpisy o táboření.</p>
-        <br>
-
-      </v-col>
-    </v-row>
-    
-    
-   
-
-    <!-- ZÁVĚR -->
-    <v-row justify="center" class="mb-8 section">
-      <v-col cols="12" lg="10">
-        <h4 class="text-center">Závěrem: Každý krok tě učí víc</h4>
-        <br>
-
-        <p class="list-offset">
-          Uč se číst krajinu.<br>
-          Uč se vnímat souvislosti.<br>
-          Uč se rozhodovat s respektem k přírodě.<br><br>
-
-          Výběr místa pro bushcraft tábor je komplexní proces, který vyžaduje cit pro přírodu, schopnost číst terén a respekt k bezpečnostním zásadám. Každý faktor — od orientace, vody, podkladu, vegetace, nadmořské výšky až po skrytost, zvířata a další okolní podmínky — ovlivňuje, jak pohodlný, bezpečný a udržitelný tvůj pobyt bude.
-
-          Správně zvolená lokalita ti umožní minimalizovat rizika, využít přírodní zdroje rozumně a naplno si užít čas v lese. A i když něco nevyjde dokonale, každá chyba je další zkušenost, která tě posune dál.
-        </p>
-
-        <br><br>
-
-        <p class="podpis"><strong>Autor článku: Deflector</strong></p>
-      </v-col>
-    </v-row>
-
-  </v-container>
+    <h5>Závěrem: každý krok tě učí víc</h5>
+    <p>Uč se číst krajinu. Uč se vnímat souvislosti. Uč se rozhodovat s respektem k přírodě.</p>
+    <p>Správně zvolené místo ti pomůže snížit rizika, rozumně využít to, co příroda nabízí, a naplno si užít čas v lese. A i když něco nevyjde dokonale, každá chyba je další zkušenost, která tě posune dál.</p>
+  </ArticleLayout>
 </template>
 
 <script>
-export default {
-  data() {
-    return {
+import ArticleLayout from '@/components/ArticleLayout.vue'
 
-    }
-  },
-  methods: {
-    GoBack() {
-      this.$router.push('/blog');
-    }
-  }
+export default {
+  components: { ArticleLayout }
 }
 </script>
-
-<style scoped>
-.button-back {
-  background-color: #7b8f3b;
-  color: #fff;
-}
-
-.list-offset {
-  padding-left: 60px;
-}
-
-.list-margin {
-  margin-top: -30px;
-}
-
-.section {
-  margin-top: -40px;
-}
-
-.podpis {
-  justify-self: end;
-}
-</style>

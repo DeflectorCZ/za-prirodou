@@ -168,6 +168,7 @@
 <script>
 import logo from '@/assets/deflector_logo.png'
 import { getLatestTrips } from '@/data/vypravy.js'
+import articles from '@/data/clanky.js'
 
 export default {
   data() {
@@ -236,33 +237,8 @@ export default {
       // Tři nejnovější výpravy, berou se samy ze src/data/vypravy.js
       trips: getLatestTrips(3),
 
-      // Články z blogu, nejnovější nahoře.
-      posts: [
-        {
-          to: '/blog/04-zimnihamaka',
-          icon: 'mdi-snowflake',
-          title: 'Jak na zimní spaní v hamace',
-          text: 'Co je potřeba a na co nezapomenout.'
-        },
-        {
-          to: '/blog/03-pristresek',
-          icon: 'mdi-home-roof',
-          title: 'Výběr vhodného místa pro bushcraft tábor',
-          text: 'Jak najít ideální místo pro stavbu přístřešku.'
-        },
-        {
-          to: '/blog/02-pet-chyb',
-          icon: 'mdi-alert-circle-outline',
-          title: '5 největších chyb začínajícího bushcraftera',
-          text: 'A jak se jim vyhnout.'
-        },
-        {
-          to: '/blog/01-pobyt',
-          icon: 'mdi-scale-balance',
-          title: 'Pobyt a spaní v přírodě legálně',
-          text: 'Základní informace o tom, kde a jak se v přírodě smí spát.'
-        }
-      ]
+      // Čtyři nejnovější články, berou se samy ze src/data/clanky.js
+      posts: articles.slice(0, 4)
     }
   }
 }

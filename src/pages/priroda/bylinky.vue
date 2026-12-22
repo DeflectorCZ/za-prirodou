@@ -1,210 +1,482 @@
 <template>
-  <v-container>
-    <v-row >
-      <v-col cols="12" class="d-flex justify-end">
-        <v-btn variant="text" @click="GoBack" class="button-back">
-          ← Zpět
+  <v-container class="page">
+    <v-btn to="/priroda" variant="text" color="#593b15" rounded="xl" class="text-none back" prepend-icon="mdi-arrow-left">
+      Příroda
+    </v-btn>
+
+    <!-- ÚVOD a filtr -->
+    <div class="text-center">
+      <h4 class="mb-4">Bylinky a stromy</h4>
+      <h5 class="mb-4">Víš, kolem čeho v lese chodíš?</h5>
+      <p class="intro mb-6">
+        U každé rostliny najdeš, podle čeho ji poznáš, čím je zajímavá, a video přímo z terénu.
+      </p>
+
+      <div class="filters" role="group" aria-label="Filtr rostlin">
+        <v-chip
+            v-for="filter in filters"
+            :key="filter.id"
+            tag="button"
+            type="button"
+            :prepend-icon="filter.icon"
+            :color="filter.id === activeFilter ? '#7b8f3b' : '#593b15'"
+            :variant="filter.id === activeFilter ? 'flat' : 'outlined'"
+            :aria-pressed="filter.id === activeFilter"
+            @click="activeFilter = filter.id"
+        >
+          {{ filter.label }}<span class="chip-count">{{ filter.count }}</span>
+        </v-chip>
+      </div>
+    </div>
+
+    <!-- PŘEHLED ROSTLIN -->
+    <section class="items" aria-label="Přehled rostlin">
+      <v-row>
+        <v-col v-for="plant in visiblePlants" :key="plant.id" cols="12" sm="6" md="4">
+          <v-card tag="button" type="button" class="item-card h-100" rounded="xl" elevation="3" @click="open(plant)">
+            <div class="item-img">
+              <v-img :src="plant.image" :aspect-ratio="16 / 9" cover />
+              <span v-if="plant.invasive" class="badge">Invazní</span>
+            </div>
+            <div class="item-body">
+              <div class="item-title">{{ plant.name }}</div>
+              <div class="latin">{{ plant.latin }}</div>
+              <p class="item-text">{{ plant.summary }}</p>
+              <p class="item-foot">Dozvědět se víc<v-icon icon="mdi-arrow-right" size="18" class="ml-1" /></p>
+            </div>
+          </v-card>
+        </v-col>
+      </v-row>
+    </section>
+
+    <!-- KOMUNITA -->
+    <section class="block cta text-center">
+      <v-icon icon="mdi-leaf" size="48" class="cta-icon" />
+      <h4 class="mt-2 mb-3">Kterou rostlinu máme přidat příště?</h4>
+      <p class="intro mb-6">
+        Napiš ji do FB skupiny <b>Deflector a Procházkáři</b>. A když venku na něco narazíš a nevíš, co to je,
+        pošli tam fotku.
+      </p>
+      <div class="cta-buttons">
+        <v-btn :href="links.facebook" target="_blank" rel="noopener" color="#7b8f3b" size="large" rounded="xl" prepend-icon="mdi-facebook">
+          Napsat do skupiny
         </v-btn>
-      </v-col>
-    </v-row>
+        <v-btn to="/priroda/vzdelavani" color="#593b15" size="large" rounded="xl" prepend-icon="mdi-school-outline">
+          Videa o přírodě
+        </v-btn>
+      </div>
+    </section>
 
-    <v-row justify="center" style="margin-bottom: 50px">
-      <v-col cols="12">
-        <h4 class="text-center">Bylinky</h4>
-      </v-col>
-    </v-row>
+    <!-- DETAIL ROSTLINY -->
+    <v-dialog v-model="dialog" max-width="820" scrollable>
+      <v-card v-if="selected" class="detail" rounded="xl" role="dialog" aria-labelledby="rostlina-nazev">
+        <div class="detail-bar">
+          <div>
+            <div id="rostlina-nazev" class="detail-title">{{ selected.name }}</div>
+            <div class="detail-latin">{{ selected.latin }}</div>
+          </div>
+          <v-btn icon="mdi-close" variant="text" color="#fff" aria-label="Zavřít rostlinu" @click="dialog = false" />
+        </div>
 
-    <v-row justify="center">
-      <v-col
-          v-for="item in items"
-          :key="item.title"
-          cols="12"
-          md="6"
-          class="d-flex justify-center"
-      >
-        <HerbCard v-bind="item" />
-      </v-col>
-    </v-row>
+        <v-card-text class="detail-body">
+          <img :src="selected.image" :alt="selected.name" class="detail-img">
+
+          <dl class="facts">
+            <div v-for="fact in selected.facts" :key="fact.label">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.text }}</dd>
+            </div>
+          </dl>
+
+          <p>{{ selected.summary }}</p>
+
+          <div v-if="selected.warning" class="warning">
+            <v-icon icon="mdi-alert-outline" size="22" />
+            <span>{{ selected.warning }}</span>
+          </div>
+
+          <div class="part-title" role="heading" aria-level="3">Jak vypadá</div>
+          <ul>
+            <li v-for="point in selected.look" :key="point">{{ point }}</li>
+          </ul>
+
+          <template v-for="part in selected.sections" :key="part.title">
+            <div class="part-title" role="heading" aria-level="3">{{ part.title }}</div>
+            <p v-for="paragraph in part.text" :key="paragraph">{{ paragraph }}</p>
+          </template>
+
+          <div class="part-title" role="heading" aria-level="3">Video z terénu</div>
+          <VideoPlayer :video-id="selected.videoId" :title="selected.name" :active="dialog" />
+
+          <details class="taxonomy">
+            <summary>Zařazení a další názvy</summary>
+            <ul>
+              <li v-for="row in selected.taxonomy" :key="row.label"><b>{{ row.label }}:</b> {{ row.text }}</li>
+            </ul>
+          </details>
+
+          <p class="note">
+            Informace o jedlosti a léčivých účincích ber jako zajímavost, ne jako návod. Co stoprocentně nepoznáš, nejez.
+          </p>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 
 <script>
-import HerbCard from "@/components/HerbCard.vue";
-import jaternikImage from "@/assets/rostliny/01-jaternik.jpg";
-import habrImage from "@/assets/rostliny/02-habr.jpg";
-import kridlatkaImage from "@/assets/rostliny/03-kridlatka.jpg";
-import akatImage from "@/assets/rostliny/04-akat.jpg";
-import kycelniceImage from "@/assets/rostliny/05-kycelnice.jpg";
+// Rostliny se přidávají v src/data/rostliny.js, tady se nic neupravuje
+import plants from '@/data/rostliny.js'
+import VideoPlayer from '@/components/VideoPlayer.vue'
+
+const filters = [
+  { id: 'vse', label: 'Vše', icon: 'mdi-sprout-outline', match: () => true },
+  { id: 'bylina', label: 'Byliny', icon: 'mdi-flower-outline', match: (plant) => plant.group === 'bylina' },
+  { id: 'strom', label: 'Stromy', icon: 'mdi-tree-outline', match: (plant) => plant.group === 'strom' },
+  { id: 'invazni', label: 'Invazní', icon: 'mdi-alert-outline', match: (plant) => plant.invasive === true }
+]
 
 export default {
-  components: { HerbCard },
+  components: { VideoPlayer },
   data() {
     return {
-      items: [
-        {
-          image: jaternikImage,
-          title: "Jaterník trojlaločný",
-          latinTitle: "(Hepatica nobilis)",
-          description: "Jemná lesní trvalka, která vítá jaro jako jedna z prvních.",
-          basicInformation:
-              "<ul>" +
-              "<li><b>Latinský název:</b> Hepatica nobilis</li>" +
-              "<li><b>Čeleď:</b> pryskyřníkovité (Ranunculaceae)</li>" +
-              "<li><b>Synonyma:</b> Hepatica triloba, Anemone hepatica</li>" +
-              "<li><b>České názvy:</b> jaterník trojlaločný, jaterník podléška</li>" +
-              "</ul> <br>" +
-              "<p>Jaterník je <b>vytrvalá nízká bylina</b>, která roste v listnatých lesích mírného pásma Evropy. V Česku je poměrně hojný, ale ve východní části Moravy je vzácnější.</p>",
-          fullInformation: [
-            {
-              title: "Jak rostlina vypadá",
-              points: [
-                "<b>Listy</b> jsou kožovité, tmavě zelené a typicky <b>trojlaločné</b> — jejich tvar připomíná lidská játra.",
-                "<b>Květy</b> se objevují velmi brzy na jaře, nejčastěji <b>modré</b>, mohou být i <b>bílé</b> nebo <b>růžové</b>.",
-                "Dorůstá výšky kolem <b>10–15 cm</b>.",
-              ],
-            },
-          ],
-          videoTitle: "Video s povídáním",
-          videoLink: "https://www.youtube.com/watch?v=wF0udsoPKWk",
-        },
-        {
-          image: habrImage,
-          title: "Habr obecný",
-          latinTitle: "(Carpinus betulus)",
-          description: "Statný a odolný strom našich lesů, ceněný pro tvrdé dřevo a schopnost vytvářet husté, přirozené porosty.",
-          basicInformation:
-          "<strong>Taxonomie</strong><br>"+
-              "<ul>" +
-              "<li><b>Říše:</b> Plantae</li>" +
-              "<li><b>Třída:</b> Magnoliopsida</li>" +
-              "<li><b>Řád:</b> Fagales</li>" +
-              "<li><b>Čeleď:</b> Betulaceae (břízovité)</li>" +
-              "<li><b>Rod:</b> Carpinus</li>" +
-              "<li><b>Druh:</b> Carpinus betulus</li>" +
-              "</ul> <br>",
-          fullInformation: [
-            {
-              title: "",
-              points: [
-                "Habr obecný je jednou z nejvýznamnějších listnatých dřevin střední Evropy. V české krajině se vyskytuje přirozeně a díky své odolnosti i estetickým vlastnostem se stal oblíbeným stromem v zahradní architektuře.",
-                "Habr patří do čeledi břízovitých (Betulaceae). Dorůstá výšky 10–25 metrů a je typický svým nepravidelným, často „svalovitým“ kmenem. Kůra je šedá a hladká, listy vejčité, dvakrát pilovité, na podzim žloutnou. Květy tvoří nenápadné jehnědy a plodem je nažka s trojlaločným listenem. Strom dobře snáší zastínění, různé typy půd i městské prostředí, což z něj činí velmi adaptabilní druh.",
-                "Z ekologického hlediska má habr významnou roli. Poskytuje úkryt ptákům, stabilizuje půdu a jeho opadané listí se rozkládá rychleji než bukové, takže zlepšuje lesní humus. Přirozeně se vyskytuje v habrových doubravách, které patří mezi cenné lesní ekosystémy. V zahradnictví je ceněn pro schopnost udržet suché listy přes zimu, díky čemuž vytváří husté a neprůhledné živé ploty. Snáší pravidelný řez a lze jej tvarovat do stěn, alejí či geometrických forem.",
-                "Ačkoli habr není typickou léčivou rostlinou, v tradiční medicíně se využívají jeho mladé listy a pupeny. Čaj z listů se používal při zánětech dýchacích cest, kašli a k podpoře regenerace sliznic. V gemmoterapii (léčbě pupeny) se výtažky z habru doporučují při chronických rýmách, sinusitidách, oslabené imunitě a únavě. Účinky jsou mírné, ale tradičně ceněné.",
-                "Dřevo habru je jedním z nejtvrdších v Evropě, často označované jako „železné dřevo“. Je velmi husté, těžké, jemné struktury a odolné proti oděru. Špatně se štípe, ale výborně se soustruží. V minulosti se používalo na výrobu ozubených kol, kladiv, kolovratů či nástrojů, které musely snášet vysoké namáhání. Dnes se z něj vyrábějí hudební nástroje, rukojeti, kuchyňské potřeby nebo kvalitní parkety.",
-                "Habr obecný je tedy dřevina s významem ekologickým, kulturním i praktickým. Jeho odolnost, tvrdé dřevo a estetické vlastnosti z něj činí důležitou součást české přírody i zahradní tvorby. Přestože jeho léčivé účinky nejsou zásadní, doplňují celkový obraz stromu, který je pevně zakořeněn v evropské krajině i tradici."
-              ],
-            },
-          ],
-          videoTitle: "Odkaz na video",
-          videoLink: "https://www.youtube.com/watch?v=Ax7kksu3Ddk",
-        },
-        {
-          image: kridlatkaImage,
-          title: "Křídlatka japonská",
-          latinTitle: "(Reynoutria japonica)",
-          description: "Vysoká invazní bylina s dutými stonky. I z malého kousku oddenku dokáže vyrůst nová rostlina.",
-          basicInformation:
-              "<strong>Taxonomie</strong><br>"+
-              "<ul>" +
-              "<li><b>Říše:</b> Plantae</li>" +
-              "<li><b>Třída:</b> Magnoliopsida</li>" +
-              "<li><b>Řád:</b> Caryophyllales</li>" +
-              "<li><b>Čeleď:</b> Polygonaceae (rdesnovité)</li>" +
-              "<li><b>Rod:</b> Reynoutria / Fallopia</li>" +
-              "<li><b>Druh:</b> Reynoutria japonica (syn. Fallopia japonica)</li>" +
-              "</ul> <br>",
-          fullInformation: [
-            {
-              title: "",
-              points: [
-                "Křídlatka japonská je jednou z nejinvazivnějších rostlin současné Evropy. Do české krajiny byla zavlečena v 19. století jako okrasná a půdopevná rostlina, avšak díky své mimořádné vitalitě a schopnosti rychle se šířit se stala vážným ekologickým problémem.",
-                "Křídlatka patří do čeledi rdesnovitých (Polygonaceae). Dorůstá výšky 2–3 metrů a vytváří husté porosty z dutých, bambusovitých lodyh. Listy jsou široce vejčité, s rovnou bází a špičatým zakončením. Květy jsou drobné, bělavé, uspořádané v latách a objevují se koncem léta. Rostlina se šíří především vegetativně – i malý úlomek oddenku dokáže vytvořit novou rostlinu. Díky hlubokému a rozsáhlému kořenovému systému je extrémně odolná vůči mechanickému poškození i nepříznivým podmínkám.",
-                "Z ekologického hlediska má křídlatka výrazně negativní vliv. Vytváří monokulturní porosty, které potlačují původní druhy rostlin a snižují biodiverzitu. Její husté stonky brání přístupu světla k půdě a mění mikroklima stanoviště. Na březích toků může narušovat stabilitu půdy, protože na zimu zcela zasychá a nezpevňuje břehy kořenovým systémem tak účinně jako původní vegetace. Regulace křídlatky je náročná a vyžaduje dlouhodobé a kombinované postupy. Od srpna 2025 je křídlatka na unijním seznamu invazních druhů, takže se nesmí pěstovat, vysazovat, prodávat ani převážet.",
-                "Ačkoli je křídlatka vnímána především jako invazní plevel, má i své zajímavé vlastnosti. V tradiční asijské medicíně se využívají její oddenky, které obsahují resveratrol a další bioaktivní látky. Výtažky se používají při zánětech, kožních problémech či k podpoře imunity. Mladé výhonky jsou jedlé a chutí připomínají rebarboru, a proto se někdy využívají v kuchyni.",
-                "Křídlatka je bylina, takže žádné dřevo nedává. Přesto má praktické využití – může sloužit jako zdroj biomasy, medonosná rostlina nebo surovina pro výrobu přírodních extraktů. V zahradní tvorbě se dnes již nepoužívá, ale její rychlý růst byl dříve ceněn při zakládání živých bariér či stabilizaci svahů.",
-                "Křídlatka japonská je tedy rostlina s výrazným ekologickým dopadem, ale zároveň s určitými léčivými a praktickými možnostmi využití. Její schopnost rychle se šířit z ní činí nebezpečného invazního nepřítele, který vyžaduje pozornost a aktivní management. Zároveň však představuje zajímavý příklad rostliny, jejíž vlastnosti mohou být v jiném kontextu užitečné."
-              ],
-            },
-          ],
-          videoTitle: "Odkaz na video",
-          videoLink: "https://www.youtube.com/watch?v=62lCDomGhK4",
-        },
-        {
-          image: akatImage,
-          title: "Trnovník akát",
-          latinTitle: "(Robinia pseudoacacia)",
-          description: "Trnitý strom s vonnými bílými květy a odolným dřevem. Včelaři ho mají rádi, v chráněné přírodě je to problém.",
-          basicInformation:
-              "<strong>Taxonomie</strong><br>"+
-              "<ul>" +
-              "<li><b>Říše:</b> Plantae</li>" +
-              "<li><b>Třída:</b> Magnoliopsida</li>" +
-              "<li><b>Řád:</b> Fabales (bobotvaré)</li>" +
-              "<li><b>Čeleď:</b> Fabaceae (bobovité)</li>" +
-              "<li><b>Rod:</b> Robinia (trnovník)</li>" +
-              "<li><b>Druh:</b> Robinia pseudoacacia</li>" +
-              "</ul> <br>",
-          fullInformation: [
-            {
-              title: "",
-              points: [
-                "Trnovník akát je jednou z nejrozšířenějších a zároveň nejkontroverznějších dřevin současné Evropy. Do české krajiny byl zavlečen v 18. století jako okrasná, medonosná a půdopevná dřevina, avšak díky své mimořádné vitalitě, odolnosti a schopnosti měnit chemické složení půdy se stal vážným ekologickým problémem.",
-                "Akát patří do čeledi bobovitých (Fabaceae). Dorůstá výšky 15–25 metrů a vytváří nepravidelné, často malebně pokroucené koruny s hluboce rýhovanou borkou. Listy jsou lichozpeřené, složené z oválných lístků, a na bázi řapíků nesou ostré trny (přeměněné palisty). Květy jsou bílé, silně vonné, uspořádané v převislých hroznech a rozkvétají na přelomu května a června. Rostlina se šíří jak semeny (v plochých luscích), tak extrémně agresivně pomocí kořenových výmlatků. Díky symbióze s hlízkovými bakteriemi dokáže vázat vzdušný dusík, což mu umožňuje prosperovat i na nejchudších, suchých a písčitých půdách.",
-                "Z ekologického hlediska má trnovník akát výrazně negativní vliv na původní ekosystémy. Do půdy vylučuje toxické látky (tzv. alelopatie), které spolu s nadbytkem dusíku decimují původní rostlinná společenstva a mění mikroklima stanoviště. Vytváří husté monokultury, pod kterými nedokáže růst téměř žádný jiný domácí druh kromě bezu černého a kopřiv, což drasticky snižuje lokální biodiverzitu. Na skalních stepích a chráněných vápencových svazích působí doslova spoušť. Likvidace akátu je nesmírně náročná, protože po pouhém pokácení reaguje masivní tvorbou stovek nových kořenových výmlatků, a vyžaduje proto specifické kombinované či chemické postupy (např. metodu injektáže).",
-                "Ačkoli je akát vnímán jako nebezpečný invazní strom, má i své velmi ceněné vlastnosti. V tradičním léčitelství se využívá jeho květ (Flos robiniae), který jako jediná část stromu není toxický (kůra, listy i semena obsahují jedovaté toxalbuminy robin a fasin). Květy obsahují flavonoidy a esenciální oleje, mají močopudné účinky, podporují vylučování žluči a užívají se ke zmírnění žaludečních křečí. Účinky jsou jemné, ale v lidové medicíně dobře známé. Květy jsou navíc jedlé a v některých oblastech se obalují v těstíčku a smaží jako delikatesa.",
-                "Dřevo akátu má obrovský hospodářský význam. Patří k nejtvrdším a nejodolnějším dřevům, která u nás rostou, a dobře odolává hnilobě, vlhkosti i hmyzu, a to i bez chemické impregnace. Používá se na stavbu plotů, dětských hřišť, viničních kůlů, zahradního nábytku či teras. Mimo to je akát excelentním palivem s vysokou výhřevností a jednou z nejvýznamnějších medonosných dřevin – akátový med je vysoce ceněný pro svou světlou barvu, jemnou chuť a skutečnost, že téměř necukernatí.",
-                "Trnovník akát je tedy strom s obrovským ekologickým dopadem, ale zároveň s mimořádnými praktickými vlastnostmi a hospodářským využitím. Jeho nezvladatelná touha ovládnout prostor z něj činí hrozbu pro chráněná území, která vyžaduje přísný management. Zároveň však v hospodářských lesích a včelařství představuje neocenitelnou surovinu, jejíž kvality nemají mezi evropskými dřevinami konkurenci."
-              ],
-            },
-          ],
-          videoTitle: "Odkaz na video, kde se dozvíš víc",
-          videoLink: "https://www.youtube.com/watch?v=4GJSjsVKkVc&t",
-        },
-        {
-          image: kycelniceImage,
-          title: "Kyčelnice cibulkonosná",
-          latinTitle: "(Dentaria bulbifera)",
-          description: "Fialově kvetoucí bylina starých listnatých lesů. Množí se tmavými pacibulkami, které jí rostou v úžlabí listů.",
-          basicInformation:
-              "<strong>Taxonomie</strong><br>"+
-              "<ul>" +
-              "<li><b>Říše:</b> Plantae</li>" +
-              "<li><b>Třída:</b> Magnoliopsida</li>" +
-              "<li><b>Řád:</b> Brassicales (brukvotvaré)</li>" +
-              "<li><b>Čeleď:</b> Brassicaceae (brukvovité)</li>" +
-              "<li><b>Rod:</b> Cardamine (kyčelnice / řeřišnice)</li>" +
-              "<li><b>Druh:</b> Dentaria bulbifera (kyčelnice cibulkonosná)</li>" +
-              "</ul> <br>",
-          fullInformation: [
-            {
-              title: "",
-              points: [
-                "Kyčelnice cibulkonosná je jednou z nejzajímavějších a esteticky nejpůsobivějších lesních bylin našich listnatých lesů. V české přírodě je původním druhem, který na rozdíl od invazních rostlin nepředstavuje ekologickou hrozbu, ale naopak je indikátorem zachovalých a druhově bohatých ekosystémů, zejména bučin.",
-                "Rostlina patří do čeledi brukvovitých (Brassicaceae). Je to vytrvalá bylina dorůstající výšky 30–60 centimetrů, která vyrůstá z plazivého, šupinatého oddenku. Listy jsou střídavé, v dolní části lodyhy zpeřené, v horní části pak jednodušší a kopinaté. Květy jsou poměrně velké, čtyřčetné, mají světle fialovou až narůžovělou barvu a jsou uspořádány v hroznovitém květenství. Kyčelnice kvete v dubnu a květnu. Nejvýraznějším znakem tohoto druhu jsou však tmavě fialové až černé lesklé pacibulky (bulby), které se tvoří v úžlabí horních listů a daly rostlině její druhové jméno.",
-                "Z ekologického hlediska je kyčelnice cibulkonosná typickým představitelem tzv. jarního aspektu listnatých lesů. Vyhledává stinná až polostinná stanoviště s vlhkou, humózní půdou bohatou na živiny, nejčastěji v květnatých bučinách, suťových lesích či dubohrabinách. Na rozdíl od agresivních druhů žije v dokonalé rovnováze s okolní vegetací a přispívá ke stabilitě lesního podrostu. Její existence je však přímo závislá na zdraví lesních komplexů – plošné kácení bučin a jejich přeměna na smrkové monokultury vedou k rychlému mizení tohoto druhu z krajiny. Ochranářský management se proto soustředí na zachování přirozené druhové skladby našich lesů.",
-                "Ačkoli nepatří mezi obecně známé průmyslové rostliny, skrývá v sobě kyčelnice cibulkonosná fascinující biologické mechanismy a potenciál pro tradiční využití. Její hlavní zajímavostí je právě zmíněná tvorba pacibulek. Ty slouží k vegetativnímu rozmnožování: v létě opadají na zem, zakoření a vyrostou z nich noví jedinci, což rostlině kompenzuje fakt, že její semena dozrávají jen zřídka. V minulosti se tyto pacibulky v dobách nouze sbíraly jako potrava, mají totiž jemně pálivou, ředkvičkovou chuť. V lidovém léčitelství se v omezené míře využíval sušený oddenek, který obsahuje hořčičné glykosidy a má mírné močopudné účinky a schopnost tlumit křeče, dnes se však z důvodu ochrany přírody již nesbírá.",
-                "Význam kyčelnice je v současnosti primárně estetický, vědecký a krajinotvorný. Pro lesníky a paleobotaniky slouží jako spolehlivý indikátor starých, kontinuálně existujících lesních porostů, které nebyly v minulosti zdevastovány zemědělstvím. V zahradní architektuře nachází své místo jako atraktivní stínomilná trvalka, ideální podrost pod vzrostlé stromy v přírodně koncipovaných zahradách a parcích. Její schopnost pokrýt jarní lesní půdu kobercem jemných fialových květů z ní činí vizuální klenot naší jarní přírody.",
-                "Kyčelnice cibulkonosná je tedy rostlinou s hlubokou vazbou na původní evropské lesy, která vyniká svou křehkou krásou i netradiční biologií. Její přítomnost v krajině je symbolem ekologické rovnováhy a zdravého životního prostředí. Ochrana jejích přirozených stanovišť je klíčem k tomu, aby tato svébytná součást české flóry zůstala zachována i pro příští generace."
-              ],
-            },
-          ],
-          videoTitle: "Odkaz na video, kde se dozvíš víc",
-          videoLink: "https://www.youtube.com/watch?v=KAGuINWFOv0",
-        },
-      ],
-    };
+      links: {
+        facebook: 'https://www.facebook.com/groups/deflectoraprochazkari'
+      },
+      filters: filters.map((filter) => ({ ...filter, count: plants.filter(filter.match).length })),
+      activeFilter: 'vse',
+      dialog: false,
+      selected: null
+    }
+  },
+  computed: {
+    visiblePlants() {
+      return plants.filter(filters.find((filter) => filter.id === this.activeFilter).match)
+    }
+  },
+  mounted() {
+    // Přímý odkaz na jednu rostlinu, třeba do popisku videa: /priroda/bylinky?otevrit=habr
+    const linked = plants.find((plant) => plant.id === this.$route.query.otevrit)
+    if (linked) this.open(linked)
   },
   methods: {
-    GoBack() {
-        this.$router.push('/priroda');
+    open(plant) {
+      this.selected = plant
+      this.dialog = true
     }
   }
-};
+}
 </script>
 
 <style scoped>
-.button-back {
-  background-color: #7b8f3b;
+/* Barvy webu: olivová lišta a karty, hnědé nadpisy, krémové pozadí */
+.page,
+.detail {
+  --olive: #7b8f3b;
+  --olive-dark: #5d6d2b;
+  --brown: #593b15;
+  --ink: #0f1a0f;
+  --paper: #fffdf0;
+}
+
+.page {
+  max-width: 960px;
+  padding-inline: 16px;
+}
+
+.block {
+  margin-top: 64px;
+}
+
+.back {
+  margin-bottom: 16px;
+}
+
+.intro {
+  max-width: 640px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+/* --- Filtr --- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip-count {
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(89, 59, 21, 0.12);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+[aria-pressed='true'] .chip-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #b3261e;
   color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.latin {
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* --- Karta --- */
+.items {
+  margin-top: 32px;
+}
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-3px);
+}
+
+.item-card:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 2px;
+}
+
+.item-img {
+  position: relative;
+  background: rgba(123, 143, 59, 0.15);
+}
+
+.item-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border-top: 4px solid var(--olive);
+}
+
+.item-title {
+  margin-bottom: 4px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.item-text {
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.item-foot {
+  display: flex;
+  align-items: center;
+  margin: auto 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* Na mobilu karta naležato, stejně jako ve Výbavě a Recenzích */
+@media (max-width: 599px) {
+  .item-card {
+    flex-direction: row;
+  }
+
+  .item-img {
+    flex: 0 0 122px;
+  }
+
+  .item-img :deep(.v-responsive__sizer) {
+    padding-bottom: 0 !important;
+  }
+
+  .item-img :deep(.v-img) {
+    height: 100%;
+    min-height: 122px;
+  }
+
+  .item-body {
+    padding: 12px 14px;
+    border-top: 0;
+    border-left: 4px solid var(--olive);
+  }
+
+  .item-text {
+    margin-bottom: 8px;
+  }
+}
+
+/* --- Detail --- */
+.detail {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.detail-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 20px;
+  background: var(--olive);
+  color: #fff;
+}
+
+.detail-title {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.detail .detail-body {
+  padding: 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.detail-body p {
+  margin-bottom: 12px;
+}
+
+.detail-body ul {
+  margin-bottom: 12px;
+  padding-left: 20px;
+}
+
+.detail-body li {
+  margin: 4px 0;
+}
+
+.detail-latin {
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.detail-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.facts > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(123, 143, 59, 0.18);
+}
+
+.facts dt {
+  font-size: 0.8rem;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.warning {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-left: 4px solid #b3261e;
+  border-radius: 0 14px 14px 0;
+  background: rgba(179, 38, 30, 0.08);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.warning .v-icon {
+  flex: none;
+  color: #b3261e;
+}
+
+.part-title {
+  margin: 22px 0 8px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brown);
+}
+
+.taxonomy {
+  margin-top: 20px;
+}
+
+.taxonomy summary {
+  font-weight: 700;
+  color: var(--brown);
+  cursor: pointer;
+}
+
+.taxonomy ul {
+  margin-top: 8px;
+}
+
+.detail-body .note {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* --- Komunita --- */
+.cta {
+  padding: 36px 20px;
+  border-radius: 24px;
+  background: rgba(123, 143, 59, 0.14);
+}
+
+.cta-icon {
+  color: var(--brown);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-card {
+    transition: none;
+  }
 }
 </style>

@@ -136,6 +136,7 @@
 </template>
 
 <script>
+import plants from "@/data/rostliny.js";
 import bylinkyImage from "@/assets/sekce-rostliny.jpg";
 import vzdelavaniImage from "@/assets/sekce-vzdelavani.jpg";
 
@@ -164,7 +165,7 @@ export default {
         youtubeSubscribe: 'https://www.youtube.com/c/DeflectorBushcraft?sub_confirmation=1'
       },
 
-      // Štítky (tags) jsou ochutnávka obsahu. Když přidáš novou rostlinu nebo téma, můžeš je tu doplnit.
+      // Štítky (tags) jsou ochutnávka obsahu. U Bylinek se berou samy ze src/data/rostliny.js, u Vzdělávání se píšou ručně.
       tiles: [
         {
           to: '/priroda/bylinky',
@@ -172,7 +173,7 @@ export default {
           icon: 'mdi-flower-outline',
           title: 'Bylinky',
           text: 'Atlas bylin, stromů a léčivých rostlin. U každé najdeš fotku, popis a video.',
-          tags: ['Jaterník', 'Habr', 'Křídlatka', 'Akát', 'Kyčelnice'],
+          tags: plants.slice(0, 6).map((plant) => plant.short),
           cta: 'Otevřít atlas'
         },
         {

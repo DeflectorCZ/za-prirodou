@@ -79,7 +79,7 @@
             </div>
             <p class="area-text">{{ area.text }}</p>
             <p v-if="area.target" class="area-foot">
-              <v-icon icon="mdi-play-circle" size="18" class="mr-1" />{{ area.videoLabel }}
+              <v-icon icon="mdi-play-circle" size="18" class="mr-1" />{{ videoCountLabel(area.target) }}
             </p>
             <p v-else class="area-foot area-foot--muted">
               Video zatím není.
@@ -124,7 +124,7 @@
 
         <v-row justify="center">
           <v-col
-              v-for="video in videosIn(block.group.id)"
+              v-for="video in visibleVideos(block.group.id)"
               :key="video.id"
               cols="12"
               sm="6"
@@ -133,6 +133,19 @@
             <VideoCard :href="video.href" :title="video.title" :description="video.description" />
           </v-col>
         </v-row>
+
+        <div v-if="videosIn(block.group.id).length > previewCount" class="text-center mt-4">
+          <v-btn
+              color="#593b15"
+              variant="outlined"
+              rounded="xl"
+              :append-icon="expanded[block.group.id] ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+              :aria-expanded="Boolean(expanded[block.group.id])"
+              @click="toggleGroup(block.group.id)"
+          >
+            {{ expanded[block.group.id] ? 'Zobrazit méně' : `Zobrazit další (${videosIn(block.group.id).length - previewCount})` }}
+          </v-btn>
+        </div>
       </section>
 
       <!-- Textové oddíly -->
@@ -212,6 +225,10 @@ export default {
     return {
       playing: false,
 
+      // Kolik videí je ve skupině vidět hned, zbytek se ukáže tlačítkem "Zobrazit další".
+      previewCount: 4,
+      expanded: {},
+
       links: {
         facebook: 'https://www.facebook.com/groups/deflectoraprochazkari',
         youtubeSubscribe: 'https://www.youtube.com/c/DeflectorBushcraft?sub_confirmation=1'
@@ -221,25 +238,27 @@ export default {
         { id: 'oblasti', label: 'Oblasti', icon: 'mdi-view-grid-outline' },
         { id: 'ohen', label: 'Oheň', icon: 'mdi-fire' },
         { id: 'pristresek', label: 'Přístřešek', icon: 'mdi-home-roof' },
-        { id: 'vyroba', label: 'Výroba', icon: 'mdi-axe' },
+        { id: 'rezani', label: 'Vyřezávání', icon: 'mdi-knife' },
+        { id: 'vyroba', label: 'Do tábora', icon: 'mdi-axe' },
+        { id: 'vareni', label: 'Vaření', icon: 'mdi-pot-steam' },
+        { id: 'nouze', label: 'Pro nouzi', icon: 'mdi-lifebuoy' },
         { id: 'komunita', label: 'Komunita', icon: 'mdi-account-group' }
       ],
 
       // Dlaždice "Hlavní oblasti". target = id sekce s videi, null = video zatím není.
+      // Počet videí na dlaždici se počítá sám.
       areas: [
         {
           icon: 'mdi-fire',
           title: 'Oheň',
           text: 'Rozdělání ohně bez zápalek (křesadlo, tření), výběr troudu a podpalu, bezpečné ohniště a jeho důkladné uhašení.',
-          target: 'ohen',
-          videoLabel: '2 videa o křesadle'
+          target: 'ohen'
         },
         {
           icon: 'mdi-home-roof',
           title: 'Přístřeší',
           text: 'Stavba přístřešku z přírodních materiálů, ale i práce s plachtou (tarpem) a spaní v hamace.',
-          target: 'pristresek',
-          videoLabel: 'Stavba přístřešku'
+          target: 'pristresek'
         },
         {
           icon: 'mdi-water',
@@ -251,14 +270,13 @@ export default {
           icon: 'mdi-fish',
           title: 'Potrava',
           text: 'Sběr jedlých rostlin a plodů, rybolov a vaření na ohni. Rybaření i lov mají v Česku svá pravidla a povolenky.',
-          target: null
+          target: 'vareni'
         },
         {
           icon: 'mdi-axe',
           title: 'Nástroje',
           text: 'Bezpečná práce s nožem, sekerou a pilou, výroba nástrojů a vybavení tábora.',
-          target: 'vyroba',
-          videoLabel: '6 videí o výrobě'
+          target: 'rezani'
         },
         {
           icon: 'mdi-compass-outline',
@@ -299,19 +317,37 @@ export default {
           id: 'ohen',
           icon: 'mdi-fire',
           title: 'Oheň',
-          lead: 'Křesadlo je základ. Dva díly o tom, jak z jiskry udělat oheň.'
+          lead: 'Křesadlo je základ. Dva díly o tom, jak z jiskry udělat oheň, a k tomu finská svíce.'
         },
         {
           id: 'pristresek',
           icon: 'mdi-home-roof',
           title: 'Přístřešek',
-          lead: 'Trvalý přístřešek jen se skládací pilou, sekerou, nožem a jutovým provázkem.'
+          lead: 'Trvalý přístřešek v šesti dílech, od kostry přes střechu a postel až po stolek. Základ je skládací pila, sekera, nůž a jutový provázek.'
+        },
+        {
+          id: 'rezani',
+          icon: 'mdi-knife',
+          title: 'Vyřezávání a nářadí',
+          lead: 'Začni základy vyřezávání. Pak si zkus vařečku, misku nebo vlastní nářadí.'
         },
         {
           id: 'vyroba',
           icon: 'mdi-axe',
           title: 'Výroba a vychytávky do tábora',
-          lead: 'Křeslo, stolička, kořenky, závěs na kotlík, pouzdro na sekeru a pár vychytávek, které se v lese hodí.'
+          lead: 'Na čem sedět, kam pověsit kotlík a jak přinést hromadu dřeva najednou.'
+        },
+        {
+          id: 'vareni',
+          icon: 'mdi-pot-steam',
+          title: 'Vaření v lese',
+          lead: 'Maso na provizorním grilu, polévka z ešusu a buchta pečená na ohni.'
+        },
+        {
+          id: 'nouze',
+          icon: 'mdi-lifebuoy',
+          title: 'Dovednosti pro nouzi',
+          lead: 'Tady už se bushcraft potkává se survivalem. Většinu z toho snad nikdy potřebovat nebudeš, ale je dobré vědět, jak na to.'
         }
       ],
 
@@ -356,6 +392,37 @@ export default {
             { text: 'Za sucha a při vyhlášeném nebezpečí požáru oheň nerozdělávej vůbec.' }
           ]
         },
+        nuz: {
+          title: 'Práce s nožem a sekerou',
+          icon: 'mdi-knife',
+          points: [
+            { label: 'Řež od sebe', text: 'prsty, dlaň ani stehno nesmí být v dráze čepele.' },
+            { label: 'Drž odstup', text: 'než se rozmáchneš sekerou, zkontroluj, že kolem tebe nikdo není a nad hlavou nemáš větve.' },
+            { label: 'Nabruš si ostří', text: 'tupý nůž potřebuje víc síly a snáz ti sklouzne.' },
+            { label: 'Vyber dřevo', text: 'na začátek je dobrá měkká lípa. Čerstvé dřevo se řeže líp, ale při rychlém schnutí praská.' },
+            { label: 'Pozor na jedovaté dřeviny', text: 'na misky, vařečky a lžíce nepoužívej třeba tis.' }
+          ]
+        },
+        vareni: {
+          title: 'Než začneš vařit na ohni',
+          icon: 'mdi-pot-steam',
+          points: [
+            { label: 'Peč na žáru, ne v plameni', text: 'na uhlících se jídlo propeče rovnoměrněji, v plameni zvenku zuhelnatí a uvnitř zůstane syrové.' },
+            { label: 'Přikládej tvrdé dřevo', text: 'buk, dub nebo habr drží žár déle. Smrk a borovice rychle prohoří a víc čadí.' },
+            { label: 'Sbírej jen to, co bezpečně poznáš', text: 'když si nejsi jistý, nech to být.', link: { to: '/priroda/bylinky', label: 'Mrkni na bylinky' } },
+            { label: 'Ukliď po sobě', text: 'zbytky jídla ani obaly v lese nenechávej.' }
+          ]
+        },
+        nouze: {
+          title: 'Než to zkusíš',
+          icon: 'mdi-alert-outline',
+          note: true,
+          points: [
+            { label: 'Oštěp', text: 'ber ho jako ukázku řemesla, ne jako návod k lovu. Lovit v Česku smí jen ten, kdo má lovecký lístek a povolenku.' },
+            { label: 'Nouzový sedák', text: 'je to nouzovka, lezecký úvazek nenahradí. Nauč se ho doma na zemi, ne až na skále.' },
+            { label: 'Vápno', text: 'pálené vápno je žíravé a při hašení se prudce zahřívá. Chraň si oči i ruce a pracuj venku.' }
+          ]
+        },
         moderni: {
           title: 'Moderní význam',
           icon: 'mdi-youtube',
@@ -390,22 +457,106 @@ export default {
           description: 'Druhý díl o rozdělávání ohně křesadlem, tentokrát s jutovým provázkem. Video je spíše pro začínající bushcrafťáky, ale něco si v něm najde každý :-)'
         },
         {
+          id: 'E6eXrUvoYug',
+          group: 'ohen',
+          title: 'Bushcraft vrták ➠ Výroba finské svíce',
+          description: 'Recenze pomůcky, která ulehčí výrobu různých udělátek ze dřeva. Ukazuju na ní i výrobu finské svíce :-)'
+        },
+        {
           id: 'QdjKDEeYK2E',
           group: 'pristresek',
           title: 'Stavba přístřešku ➠ 1. díl: základní konstrukce',
           description: 'Společně začínáme nový projekt – stavbu trvalého přístřešku. Používám jen základní nářadí: skládací pilu, sekeru a nůž :-) A k tomu silnější jutový provázek :-)'
         },
         {
-          id: 'XVKbS7lEqN4',
-          group: 'vyroba',
-          title: 'Bushcraft křeslo bez hřebíků ➠ Just Relax :-)',
-          description: 'Křeslo bez jediného hřebíku :-) Stačí sekera, pila, nůž a kus provázku a máte velké křeslo s pořádnou nosností. Výroba zabere zhruba hodinu :-)'
+          id: 'AVx0YlNAuTY',
+          group: 'pristresek',
+          title: 'Stavba přístřešku ➠ 2. díl: střecha a boky',
+          description: 'Střecha měla být původně jen z listí, ale kvůli delší výdrži jsem zvolil jinou variantu. A pořád bez hřebíků :-)'
         },
         {
-          id: 'jJtCzgYgaLY',
+          id: 'EGK7eX8V_zM',
+          group: 'pristresek',
+          title: 'Stavba přístřešku ➠ 3. díl: bushcraft postel',
+          description: 'Postel je hned po střeše to nejdůležitější :-) Stačí pilka, sekera a za dopoledne je hotovo.'
+        },
+        {
+          id: 'cHVeIXVIn2Q',
+          group: 'pristresek',
+          title: 'Stavba přístřešku ➠ 4. díl: boční maskování',
+          description: 'Stavím bočnice a zpevňuju zadní stěnu, o kterou je opřená střecha :-)'
+        },
+        {
+          id: '37cfUPum6iM',
+          group: 'pristresek',
+          title: 'Stavba přístřešku ➠ 5. díl: sklápěcí stolek',
+          description: 'Stolek mi u přístřešku docela chyběl. Posuď, jestli se mi povedl :-)'
+        },
+        {
+          id: 'zERVpVYe5ds',
+          group: 'pristresek',
+          title: 'Stavba přístřešku ➠ 6. díl: trojnožka',
+          description: 'Na co si sednout u ohně? Trojnožka je rychlejší než křeslo a pořád pohodlná :-)'
+        },
+        {
+          id: 'VofFj1AEZGY',
+          group: 'pristresek',
+          title: 'Výroba kolíku a připevnění celty',
+          description: 'Každý si řekne, že je to blbůstka. Ale i taková blbůstka ulehčí stavbu přístřešku :-)'
+        },
+        {
+          id: 'nifi5iS0GN4',
+          group: 'rezani',
+          title: 'Základy vyřezávání',
+          description: 'Co je dobré znát, když chceš začít s vyřezáváním :-)'
+        },
+        {
+          id: 'o4VYjDkgf7w',
+          group: 'rezani',
+          title: 'Výroba vařečky ➠ Jednoduše a rychle',
+          description: 'Vařeček není nikdy dost. Tedy pokud nechceš míchat jídlo klacíkem :-)'
+        },
+        {
+          id: 'xZEdXgcslSc',
+          group: 'rezani',
+          title: 'Bushcraft miska ➠ Vychytávky a tipy',
+          description: 'Dva druhy misek a k tomu pár mých postřehů o vyřezávání :-)'
+        },
+        {
+          id: 'FSqhNuaD3A8',
+          group: 'rezani',
+          title: 'Bushcraft palička ➠ Nářadí přímo z lesa',
+          description: 'Jak si vyrobit užitečný kus nářadí přímo v lese :-)'
+        },
+        {
+          id: 'uLj4RiDVu5k',
+          group: 'rezani',
+          title: 'Výroba bushcraft kořenky ➠ Výroba, rady a vychytávky',
+          description: 'V tomto videu jsem se pokusil vyrobit kořenky a myslím, že se mi to i povedlo :-) Tak snad se vám bude návod líbit ;-)'
+        },
+        {
+          id: 'DpsoC1MfsJY',
+          group: 'rezani',
+          title: 'Bushcraft pouzdro na sekeru',
+          description: 'To si tak jednou jdete lesem a ztratíte pouzdro na sekeru… Co budete dělat? Toto videjko vám snad poskytne radu, či alespoň inspiraci :-)'
+        },
+        {
+          id: 'OeqQWl6lbtE',
+          group: 'rezani',
+          title: 'Bushcraft oblouková pila',
+          description: 'Šikovný a lehký pomocník na dlouhé cesty, když potřebuješ odlehčit batoh :-)'
+        },
+        {
+          id: 'OBj3EotBtyY',
+          group: 'rezani',
+          title: 'Kostěný nůž ➠ Historie, výroba a použití',
+          description: 'Nevypadá na to, ale je docela funkční :-)'
+        },
+        {
+          id: 'P-hpZB0WN48',
           group: 'vyroba',
-          title: 'Bushcraft stolička ➠ Snadněji už to nejde',
-          description: 'Tak jsem si řekl, že bych mohl vyrobit stoličku k ohni, a to co nejjednodušeji. Pořád to ale musí být stolička, a ne jen kláda hozená na zem. Druhou podmínkou bylo použít co nejméně nástrojů :-) No a výsledek vidíte ve videu :-)'
+          title: 'BUSHCRAFT: 5 vychytávek do lesa',
+          description: '5 druhů malých vychytávek, které vám zvýší pohodu při lesních aktivitách, nebo vám můžou pomoci v obtížných situacích :-)'
         },
         {
           id: 'g8aEkhB3-3E',
@@ -414,22 +565,76 @@ export default {
           description: 'V tomto videu uvidíte výrobu tří druhů závěsů na kotlík, od jednoduchého po složitější. Pokud používáte jiné, budu moc rád, když nám je ukážete ve FB skupině „Deflector a Procházkáři“ :-)'
         },
         {
-          id: 'uLj4RiDVu5k',
+          id: 'XVKbS7lEqN4',
           group: 'vyroba',
-          title: 'Výroba bushcraft kořenky ➠ Výroba, rady a vychytávky',
-          description: 'V tomto videu jsem se pokusil vyrobit kořenky a myslím, že se mi to i povedlo :-) Tak snad se vám bude návod líbit ;-)'
+          title: 'Bushcraft křeslo bez hřebíků ➠ Just Relax :-)',
+          description: 'Křeslo bez jediného hřebíku :-) Stačí sekera, pila, nůž a kus provázku a máte velké křeslo s pořádnou nosností. Výroba zabere zhruba hodinu :-)'
         },
         {
-          id: 'DpsoC1MfsJY',
+          id: 'XrH1DjzlQSA',
           group: 'vyroba',
-          title: 'Bushcraft pouzdro na sekeru',
-          description: 'To si tak jednou jdete lesem a ztratíte pouzdro na sekeru… Co budete dělat? Toto videjko vám snad poskytne radu, či alespoň inspiraci :-)'
+          title: 'Bushcraft nosič ➠ Hromada dřeva najednou',
+          description: 'Drobná vychytávka, která ti ulehčí nošení dřeva na tábořiště :-)'
         },
         {
-          id: 'P-hpZB0WN48',
+          id: 'jJtCzgYgaLY',
           group: 'vyroba',
-          title: 'BUSHCRAFT: 5 vychytávek do lesa',
-          description: '5 druhů malých vychytávek, které vám zvýší pohodu při lesních aktivitách, nebo vám můžou pomoci v obtížných situacích :-)'
+          title: 'Bushcraft stolička ➠ Snadněji už to nejde',
+          description: 'Tak jsem si řekl, že bych mohl vyrobit stoličku k ohni, a to co nejjednodušeji. Pořád to ale musí být stolička, a ne jen kláda hozená na zem. Druhou podmínkou bylo použít co nejméně nástrojů :-) No a výsledek vidíte ve videu :-)'
+        },
+        {
+          id: 'OrPegGn-3x8',
+          group: 'vyroba',
+          title: 'Bushcraft křeslo II ➠ Vylepšený design',
+          description: 'Tentokrát stačí jen pilka, nožík a kousek provázku. Lehké a pohodlné křeslo je hotové zhruba za 40 minut :-)'
+        },
+        {
+          id: 'ZR5MJIc4MVc',
+          group: 'vyroba',
+          title: 'Bushcraft hrábě ➠ Na spadané listí',
+          description: 'Ráno jsem se podíval ven, viděl spoustu spadaného listí a nápad byl na světě :-)'
+        },
+        {
+          id: 'XcUlKE4OclI',
+          group: 'vyroba',
+          title: 'Výroba provizorní keramiky',
+          description: 'Z jílu jde vyrobit skoro všechno. Já si z něj udělal téměř celou jídelní sadu :-)'
+        },
+        {
+          id: 'zurx9H_yQJA',
+          group: 'vareni',
+          title: 'Provizorní gril ➠ Maso bez vybavení',
+          description: 'Jak rychle a snadno grilovat v přírodě. Není nad pořádný stejk :-)'
+        },
+        {
+          id: 'lHYU-7UCAbE',
+          group: 'vareni',
+          title: 'Vaření v lese ➠ Tradiční chlebová polévka',
+          description: 'Skromné jídlo z ešusu. Chlebovku jsem do té doby nikdy nejedl, tak jsem ji zkusil uvařit rovnou v lese.'
+        },
+        {
+          id: 'mfbK93alRY0',
+          group: 'vareni',
+          title: 'Vaření v lese ➠ Buchta s ostružinami',
+          description: 'Cestou nasbíráme ostružiny a upečeme z nich buchtu na otevřeném ohni. Celý postup krok za krokem.'
+        },
+        {
+          id: '_Yrh95-k2bU',
+          group: 'nouze',
+          title: 'Oštěp ➠ Druhy, výroba a test',
+          description: 'Čtyři druhy nouzových oštěpů: jak je vyrobit, k čemu slouží a jak obstály v testu :-)'
+        },
+        {
+          id: '3JN5cve3tYM',
+          group: 'nouze',
+          title: 'Jak uvázat nouzový sedák',
+          description: 'Improvizovaný sedací úvazek. Je to jednoduché a může pomoct v nečekané situaci :-)'
+        },
+        {
+          id: '_jTkJmzp3YU',
+          group: 'nouze',
+          title: 'Výroba vápna v polních podmínkách',
+          description: 'Pálené i hašené vápno. Hodí se třeba na výrobu cihel z jílu a vápna :-)'
         }
       ]
     }
@@ -450,7 +655,13 @@ export default {
         { key: 't-zaklad', type: 'text', sections: text('definice', 'historie') },
         { key: 'v-pristresek', type: 'videos', group: group('pristresek') },
         { key: 't-etika', type: 'text', sections: text('etika', 'pravidla') },
+        { key: 'v-rezani', type: 'videos', group: group('rezani') },
+        { key: 't-nuz', type: 'text', sections: text('nuz') },
         { key: 'v-vyroba', type: 'videos', group: group('vyroba') },
+        { key: 'v-vareni', type: 'videos', group: group('vareni') },
+        { key: 't-vareni', type: 'text', sections: text('vareni') },
+        { key: 'v-nouze', type: 'videos', group: group('nouze') },
+        { key: 't-nouze', type: 'text', sections: text('nouze') },
         { key: 't-moderni', type: 'text', sections: text('moderni') }
       ]
     }
@@ -461,6 +672,24 @@ export default {
       return this.videos
           .filter((video) => video.group === groupId)
           .map((video) => ({ ...video, href: youtubeHref(video.id) }))
+    },
+
+    visibleVideos(groupId) {
+      const videos = this.videosIn(groupId)
+      return this.expanded[groupId] ? videos : videos.slice(0, this.previewCount)
+    },
+
+    toggleGroup(groupId) {
+      this.expanded[groupId] = !this.expanded[groupId]
+      // Po sbalení by čtenář zůstal o několik obrazovek níž, vrátíme ho na začátek skupiny.
+      if (!this.expanded[groupId]) this.$nextTick(() => this.scrollTo(groupId))
+    },
+
+    // 1 video, 2–4 videa, 5 a víc videí
+    videoCountLabel(groupId) {
+      const count = this.videosIn(groupId).length
+      if (count === 1) return '1 video'
+      return count < 5 ? `${count} videa` : `${count} videí`
     },
 
     scrollTo(id) {
@@ -505,6 +734,19 @@ export default {
 .heading-icon {
   color: var(--olive-dark);
   vertical-align: -3px;
+}
+
+/* Delší názvy videí se zalomí (nejvýš na tři řádky), jinak by nebylo vidět, o který díl jde */
+:deep(.tile .v-card-title) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  white-space: normal;
+}
+
+/* Popisek končí třetím řádkem, jinak pod třemi tečkami vykukuje kus čtvrtého */
+:deep(.tile .desc) {
+  padding-bottom: 0;
+  margin-bottom: 12px;
 }
 
 /* --- Rychlé odkazy --- */

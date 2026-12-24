@@ -161,6 +161,37 @@ const categories = [
 */
 const reviews = [
   {
+    id: 'cold-steel-luzon',
+    title: 'Zavírák Cold Steel Luzon Large',
+    category: 'nastroje',
+    photo: '13-coldSteelLuzon.jpg',
+    videoId: 'pt7XeDQdBiw',
+    date: '2026-11-02',
+    summary: 'Obří zavírák, který nosím už 4 roky. Do každé kapsy ale není.',
+    facts: ['Čepel 15,2 cm', 'Tloušťka 3,5 mm', 'Celkem 34 cm', 'Zavřený 18,8 cm', 'Nerez 8Cr13MoV', 'Rukojeť GFN'],
+    text: [
+      'Tenhle zavírák nosím už 4 roky, hlavně na lítačku do města a na jednodenní akce. Je fakt obří: čepel má 15,2 centimetru a otevřený měří 34.',
+      'Velikost je jeho kouzlo i háček. Zavřený má 18,8 centimetru a váží kolem 270 gramů, takže jestli hledáš malý nožík, o kterém v kapse nevíš, tohle není on. Ocel 8Cr13MoV patří k těm levnějším, zázraky od ní nečekej.',
+      'Ve videu s ním krájím chleba, rohlík, jablko, cibuli i rajče, ořezávám dřevo a dojde i na sekání :-) Ukazuju taky, k čemu má druhou pojistku. Jestli ti takhle velký zavírák dává smysl, posuď sám.'
+    ]
+  },
+  {
+    id: 'salomon-elixir-activ',
+    title: 'Boty Salomon Elixir Activ Mid GTX',
+    category: 'nohy',
+    photo: '14-salomonElixir.jpg',
+    videoId: 'Rl9pTk53WeM',
+    date: '2026-09-27',
+    summary: 'Lehké a nepromokavé kotníkové boty. V terénu dostaly zabrat i pod těžkým batohem.',
+    facts: ['375 g jedna bota', 'Gore-Tex', 'Drop 8 mm', 'Kotníkové'],
+    text: [
+      'Kotníkové trekové boty, které jsou pohodlné, lehké a nepromokavé. A ještě k tomu dobře vypadají, což se u treku úplně nevidí :-)',
+      'Vzal jsem je do terénu a zajímaly mě hlavně tři věci: ostré kameny, vlhko a chůze s těžkým batohem.',
+      'Počítej s tím, že Gore-Tex je v horku vždycky teplejší než bota bez membrány. Když ti do bot nateče vrchem, schnou dlouho.',
+      'Jestli je to nejlepší lehká treková bota? Ve videu uvidíš, jak obstály. A v čem chodíš ty? Napiš do skupiny.'
+    ]
+  },
+  {
     id: 'mestic-mk-90',
     title: 'Přenosný kávovar Mestic MK-90',
     category: 'vareni',
@@ -190,6 +221,23 @@ const reviews = [
       'Varný systém na rychlou vodu na kávu, čaj nebo dehydrované jídlo. Celý se složí do hrnce, takže se hodí na trek, víkendový bivak i delší pobyt venku.',
       'Hrnec má na dně tepelný výměník, který zkracuje dobu varu a šetří plyn. Neoprenový obal chrání před popálením a drží obsah déle teplý. Rukojeť je sklopná s aretací a poklice průhledná s pítkem.',
       'V balení je i trojnožka pod kartuši a adaptér, díky kterému na hořák postavíš i běžné nádobí. Za mě dobrý poměr ceny a výkonu.'
+    ]
+  },
+  {
+    id: 'morakniv-2000',
+    title: 'Nůž Morakniv 2000',
+    category: 'nastroje',
+    photo: '12-morakniv2000.jpg',
+    videoId: 'JIhUPpteC5s',
+    inGear: true,
+    date: '2026-08-09',
+    summary: 'Ve výbavě ho mám spoustu let. Na jídlo, vyřezávání a běžnou práci v táboře.',
+    facts: ['Čepel 109 mm', 'Tloušťka 2,5 mm', '140 g', 'Nerez 12C27'],
+    text: [
+      'Morakniv 2000 mám ve výbavě už spoustu let a pořád patří k mým nejoblíbenějším nožům do lesa. Žádná parádička na poličku, prostě nůž na práci.',
+      'Hlavní je na něm výbrus čepele. Díky němu výborně krájí jídlo, dobře se s ním vyřezává a zvládne běžné věci kolem tábořiště.',
+      'Počítej ale s tím, že čepel má jen 2,5 milimetru. Na krájení super, na páčení nebo štípání polen si vezmi něco pořádnějšího.',
+      'Jestli je to nejlepší nůž do lesa za ty peníze? Mrkni na video a svůj názor napiš do skupiny :-)'
     ]
   },
   {
@@ -310,6 +358,38 @@ const reviews = [
       'Zaměřil jsem se na to, co čutora vydrží, jak je praktická a jak se chová při každodenním používání venku.',
       'Je z čistého titanu, takže je lehká, hodně odolná a voda z ní nemá žádnou pachuť. Snadno se čistí a díky širokému hrdlu se dobře plní i v přírodě.',
       'Ve videu uvidíš detaily, použití v terénu a moje dojmy.'
+    ]
+  },
+  {
+    id: 'praky-ttf',
+    title: 'České praky Marco Polo a Trojan',
+    category: 'strelba',
+    photo: '16-prakyTTF.jpg',
+    videoId: 'VZCc0JNEIx8',
+    date: '2024-07-30',
+    summary: 'Dva české praky na sport i lov, přesné a výkonné. Menší a větší, každý sedne jiné ruce.',
+    facts: ['Česká výroba', 'Typ TTF', 'Marco Polo 90 × 123 mm', 'Trojan 108 × 135 mm'],
+    text: [
+      'Parádní praky české výroby, přesné a výkonné. Na klacek s gumou z dětství zapomeň :-)',
+      'Marco Polo je menší, Trojan větší a má širší rozteč ramen, 60 milimetrů proti 55. Oba jsou typu TTF, takže guma s kuličkou prochází mezi rameny.',
+      'Hračka to ale není. Vždycky měj za cílem něco, co kuličku bezpečně zastaví, a chraň si oči.',
+      'Ve videu ti ukážu oba. Který by ti sedl víc do ruky?'
+    ]
+  },
+  {
+    id: 'fenix-hm75r',
+    title: 'Čelovka Fenix HM75R',
+    category: 'svetlo',
+    photo: '15-fenixHM75R.jpg',
+    videoId: 'px-JvZShNmc',
+    date: '2024-07-12',
+    summary: 'Prostě špica. Silná nabíjecí čelovka, u které se Fenix vytáhl.',
+    facts: ['Až 1600 lumenů', 'Dosvit 223 m', 'IP68', 'Baterie 18650', '170 g, s přídavnou baterií 321 g'],
+    text: [
+      'Tahle čelovka je prostě špica, Fenix se vytáhl :-D',
+      'Svítí až 1600 lumeny a dosvítí 223 metrů. Krytí IP68 znamená, že jí nevadí prach ani voda. Napájí ji nabíjecí článek 18650 a jde k ní připojit i přídavná baterie na delší svícení. Samotná váží 170 gramů, s přídavnou baterií 321.',
+      'Na čtení ve stanu je to zbytečně velký kalibr. Smysl dává tam, kde potřebuješ v noci opravdu vidět, do lesa, na cestu nebo na práci.',
+      'Jestli po ní taky nebudeš chtít jinak, posuď podle videa.'
     ]
   },
   {

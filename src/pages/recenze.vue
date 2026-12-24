@@ -302,6 +302,23 @@ const reviews = [
     ]
   },
   {
+    id: 'ruike-p122',
+    title: 'Zavírák Ruike P122',
+    category: 'nastroje',
+    photo: '17-ruikeP122.jpg',
+    videoId: 'ebt1JajG6ao',
+    inGear: true,
+    date: '2025-09-03',
+    summary: 'Lehký zavírák do kapsy. Váží 76 gramů a otevřeš ho jednou rukou.',
+    facts: ['Čepel 9,2 cm', 'Tloušťka 3,1 mm', 'Celkem 21,4 cm', '76 g', 'Nerez 14C28N', 'Rukojeť micarta'],
+    text: [
+      'Lehký zavírák od Ruike, který najdeš i v naší výbavě. Váží jen 76 gramů, takže o něm v kapse skoro nevíš.',
+      'Otevřeš ho jednou rukou přes výstupek na čepeli (flipper) a otevřenou čepel drží pojistka liner lock. Rukojeť je z micarty, tedy z tkaniny a pryskyřice, a vroubkování na ní pomáhá, aby neklouzala. Na kapsu má ocelový klip.',
+      'Čepel má 9,2 centimetru a je ze švédské nerezové oceli Sandvik 14C28N. Na jídlo, provázek a drobnou práci v táboře super. Na páčení nebo štípání dřeva ho ale neber, od toho jsou pevné nože.',
+      'Ve videu ti ho ukážu zblízka. Nosíš radši zavírák, nebo pevný nůž? Napiš do skupiny :-)'
+    ]
+  },
+  {
     id: 'fenix-hl12r',
     title: 'Čelovka Fenix HL12R V2.0',
     category: 'svetlo',

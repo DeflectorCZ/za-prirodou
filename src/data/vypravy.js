@@ -30,6 +30,7 @@ import vysadek15Image from "@/assets/vysadky/15-padesátka2026.jpg";
 import vysadek16Image from "@/assets/vysadky/16-zlatehory.jpg";
 import vysadek17Image from "@/assets/vysadky/17-lacnov.jpg";
 import vysadek18Image from "@/assets/vysadky/18-prosicka.jpg";
+import vysadek19Image from "@/assets/vysadky/19-kralicak.jpg";
 
 const trips = [
   {
@@ -1048,6 +1049,67 @@ const trips = [
       description: 'Skály, mráz −10,6 °C a noc v hamakách \n '
     },],
     mapyLink: 'https://mapy.com/s/nejolatefo',
+  },
+  {
+    id: 19,
+    shortText: 'Dvoudenní vánoční výsadek po hřebeni Králického Sněžníku. Půl metru sněhu, Kraličák za tmy jen pro nás a noc v hamakách, při které se ozývaly hlasy.',
+    image: vysadek19Image,
+    title: 'Přes Klepáč na Kraličák 🌌',
+    fullTitle: 'Klepáč, Malý Sněžník a Králický Sněžník',
+    country: 'fi fi-cz',
+    location: 'Česká Republika / Králický Sněžník',
+    description: 'Na druhý svátek vánoční jsme hodili na záda batohy a vyrazili po hřebeni přes Klepáč, Puchacz a Malý Sněžník až na Králický Sněžník. Nahoru jsme dorazili trochu neplánovaně až za tmy – a bylo to to nejlepší, co se nám mohlo stát. Celý vrchol jen pro sebe, pod námi mlha a nad hlavou hvězdy. Noc v hamakách pak přidala i trochu mystiky. \n',
+    basicInformation: '<strong>Počasí na výsadku</strong> <br>' +
+        'Dva dny před startem sněžilo a my se navlékli na pořádnou zimu. Místo ní nás na parkovišti čekaly dva stupně nad nulou, zataženo a „světlé šero“, jak to pojmenovala Nikča: slunce se snažilo vylézt, ale ten den mu to prostě nešlo. Ještě kilometr pod vrcholem bylo nad nulou a ze stromů kapal tající sníh. Nad mlhu jsme se dostali až těsně pod Kraličákem. Předpověď slibovala na noc −5 °C, ráno ale teploměr ukázal jen −0,9 °C. Noc byla teplá, zato pořádně mokrá: nepršelo, jen z mlhy ve smrcích kapalo tak, že to znělo jako průtrž.\n',
+
+    fullInformation: [
+      {
+        title: 'Po hřebeni přes Klepáč až na Kraličák',
+        description: 'Vyrazili jsme z parkoviště, kam moc lidí nejezdí, takže odpadlo hledání místa. Čerstvý sníh na začátku pěkně klouzal, a tak byl první cíl jasný: Klepáč s rozhlednou. Většina lidí došla sem a vrátila se zpátky. My jsme pokračovali dál po hřebeni a na Puchaczi už nebyla ani noha. Byli jsme tu o necelých 50 metrů výš než na Klepáči, jen abychom vzápětí všechno poctivě sešli do sedla Puchacza. Stojí tu přístřešek, kde se dá v klidu posvačit, a hlavně se tu rozhoduje kudy dál. Volba padla na Malý Sněžník: má to být kratší, ale o to ostřejší. Cestou jsme přešli Goworek s Hraničními skalami a závěr na Králický Sněžník už šli s čelovkami.\n' +
+            '<br><br><strong>Po cestě jsme míjeli:</strong> <br>',
+        points: [
+          '<b>Klepáč (1144 m n. m.) – první vrchol dne s rozhlednou</b>',
+          '<b>Puchacz (1190 m n. m.) – vrchol na hřebeni, o necelých 50 metrů vyšší než Klepáč</b>',
+          '<b>Sedlo Puchacza (1106 m n. m.) – přístřešek a rozcestí, kde si vybereš trasu</b>',
+          '<b>Goworek (1320 m n. m.) – Hraniční skály</b>',
+          '<b>Malý Sněžník (1326 m n. m.) – značka byla někde pod sněhem, hledat jsme ji nešli</b>',
+          '<b>Králický Sněžník (1423 m n. m.) – vrchol celého výsadku, tentokrát za tmy</b>',
+          '<b>Pramen Moravy (1380 m n. m.) – v noci ještě fotogeničtější než ve dne</b>',
+          '<b>Slůně – sloník, pro kterého sem chodí spousta lidí, vykoukl z mlhy</b>',
+        ],
+        footer: 'Většina lidí končí na Klepáči. To nejhezčí na nás ale čekalo až za ním.'
+      },
+      {
+        title: 'Kraličák za tmy',
+        description: 'Že na vrchol dojdeme až s čelovkami, jsme v plánu neměli. Ani jeden z nás předtím Kraličák za tmy nezažil a teď víme, že to stojí za to. Kousek pod vrcholem jsme vyšli nad mlhu, nad námi svítily hvězdy a široko daleko nikdo. To se na Kraličáku jen tak nestane. Rozhledna je potmě docela strašidelná. Praskalo a vrzalo to v ní tak, že jsme si nejdřív mysleli, že tam někdo je. Byla to jen kapající voda a konstrukce, která vydává zvuky sama od sebe. Cestou dolů jsme se zastavili u pramene Moravy a zkontrolovali, jestli Slůně pořád stojí na svém místě. Stojí.\n'
+      },
+      {
+        title: 'Výzvy na trase a stoupání ve sněhu',
+        description: 'První den se prakticky jen stoupalo, zvlášť pod Malým Sněžníkem. K tomu batohy, 19,5 kg u Defa a 14,5 kg u Nikči. Mimo vyšlapanou cestu leželo 40 až 50 centimetrů sněhu a noha v něm co chvíli ujela kousek zpátky. Jeden z nás nasadil nesmeky hned po startu, druhý vydržel až za Malý Sněžník, než ho ten „kontrolovaný pád“ přestal bavit. S nesmeky to pak šlo jako přilepené. Kdo jde v zimě s plnou polní, ať počítá s čelovkou, dny jsou krátké. Druhý den nás čekalo už jen klesání, hodinu až hodinu a půl mlžným lesem kolem dřevěné chatičky a vyřezávaného trpaslíka. Teprve při něm nám došlo, co jsme den předtím vlastně vystoupali.\n'
+      },
+      {
+        title: 'Řízky, česnečka a hlasy v noci',
+        description: 'Hamaky jsme pověsili až pod Kraličákem. K večeři byly řízky se salátem ze Štědrého dne a přípitek na nový rok. V noci to pak začalo být zajímavé. Nikče se zdálo, že kousek od nás slyší hlasy a nějakou akci. Def zase úplně jasně cítil česnečku a byl přesvědčený, že Nikča už vaří snídani. Nevařila. Místo má prostě svou sílu. Spalo se nám přesto skvěle a proti předpovědi až moc teplo: Def si v noci vypínal vyhřívané ponožky a Nikča se budila vedrem, protože její „paní ovečka“ hřála až moc. A jeden tip na závěr: láhev s horkou vodou dej do ponožky, nepálí a krásně hřeje ruce. Vodu jsme tentokrát ohřívali na lihovém vařiči.'
+      },
+      {
+        title: 'Shrnutí',
+        description: 'Zimní přechod přes Klepáč na Králický Sněžník je pořádná porce stoupání, která se ale umí odměnit. Klidný hřeben za Klepáčem, mlha pod nohama, hvězdy nad vrcholem a hromada sněhu. Doporučíme ho každému, kdo má nesmeky, čelovku a nevadí mu dorazit do cíle po setmění. Byl to náš poslední výsadek roku 2026 a líp jsme ho zakončit nemohli. A co ty, už jsi byl na Kraličáku za tmy? Dej nám vědět, jaké to bylo.'
+      }
+    ],
+    chips: [
+      { icon: 'mdi-walk', type: 'vzdalenost', text: '24 km' },
+      { icon: 'mdi-arm-flex', type: 'obtiznost', text: 'Střední' },
+      { icon: 'mdi-arrow-top-right', type: 'nastoupano', text: '1077 m' },
+      { icon: 'mdi-elevation-rise', type: 'nejvyssi-bod', text: '1426 m n.m.' },
+      { icon: 'mdi-elevation-decline', type: 'nejnizsi-bod', text: '657 m n.m.' },
+    ],
+    videoSectionTitle: 'Video z výsadku',
+    videoLinks: [ {
+      href: 'https://www.youtube.com/watch?v=JHgMOENHuEs',
+      title: 'Sami na Králickém Sněžníku ❄️',
+      description: 'Hvězdy nad mlhou, půl metru sněhu a řízečky k večeři \n '
+    },],
+    mapyLink: 'https://mapy.com/s/mafejogoda',
   },
 ];
 

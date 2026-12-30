@@ -159,7 +159,7 @@ export default {
           title: 'Jehličnany',
           lead: 'Chytají celý rok',
           text: [
-            'Smrk, jedle ani borovice jehličí na zimu neshodí, takže pracují i v lednu.',
+            'Smrk, jedle ani borovice jehličí na zimu neshodí, takže pracují i v lednu. Výjimkou je modřín, ten na podzim opadá.',
             'Na hektaru smrkového lesa může být 80 až 150 tisíc m² jehličí. To je víc než deset fotbalových hřišť.'
           ]
         },

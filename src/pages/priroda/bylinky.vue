@@ -108,6 +108,24 @@
           <div class="part-title" role="heading" aria-level="3">Video z terénu</div>
           <VideoPlayer :video-id="selected.videoId" :title="selected.name" :active="dialog" />
 
+          <div v-if="selected.links" class="more">
+            <v-btn
+                v-for="link in selected.links"
+                :key="link.label"
+                :to="link.to"
+                :href="link.href"
+                :target="link.href ? '_blank' : undefined"
+                :rel="link.href ? 'noopener' : undefined"
+                :prepend-icon="link.icon"
+                color="#593b15"
+                variant="outlined"
+                rounded="xl"
+                class="text-none"
+            >
+              {{ link.label }}
+            </v-btn>
+          </div>
+
           <details class="taxonomy">
             <summary>Zařazení a další názvy</summary>
             <ul>
@@ -434,6 +452,13 @@ export default {
   font-weight: 700;
   line-height: 1.3;
   color: var(--brown);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .taxonomy {

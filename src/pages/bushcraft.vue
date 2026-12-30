@@ -377,7 +377,7 @@ export default {
           icon: 'mdi-leaf',
           points: [
             { label: 'Respekt k přírodě', text: 'zásady „Leave No Trace“ (nezanechávej stopy). Co doneseš, to odneseš, a místo opustíš tak, jak jsi ho našel.' },
-            { label: 'Udržitelnost', text: 'na oheň sbírej suché a spadlé dřevo, živé stromy nech na pokoji.' },
+            { label: 'Udržitelnost', text: 'na oheň sbírej suché a spadlé dřevo, živé stromy nech na pokoji.', link: { to: '/priroda/bylinky?otevrit=briza', label: 'Proč se hodí bříza' } },
             { label: 'Psychologický aspekt', text: 'návrat k jednoduchosti, klid a odpočinek od civilizace.' }
           ]
         },

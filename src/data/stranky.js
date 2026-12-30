@@ -60,7 +60,7 @@ const pages = [
   {
     path: '/priroda/bylinky',
     title: 'Bylinky a stromy: jak je poznáš',
-    description: 'Jaterník, habr, akát, křídlatka nebo kyčelnice. Podle čeho je v lese poznáš, čím jsou zajímavé a video přímo z terénu.',
+    description: 'Bříza, modřín, habr, akát, jaterník a další. Podle čeho je v lese poznáš, čím jsou zajímavé a video přímo z terénu.',
     image: 'bylinky.jpg'
   },
   {

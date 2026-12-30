@@ -9,6 +9,7 @@
 //   look      podle čeho ji poznáš
 //   sections  další kapitoly, každá má title a text (pole odstavců)
 //   warning   nepovinné upozornění
+//   links     nepovinná tlačítka pod videem: label, icon a buď to (stránka webu), nebo href (odkaz ven)
 //   taxonomy  zařazení, schované pod rozklikávacím řádkem
 //   videoId   část adresy YouTube za "v="
 // Údaje o jedlosti a léčivosti vždy ověř.
@@ -17,8 +18,122 @@ import habrImage from '@/assets/rostliny/02-habr.jpg'
 import kridlatkaImage from '@/assets/rostliny/03-kridlatka.jpg'
 import akatImage from '@/assets/rostliny/04-akat.jpg'
 import kycelniceImage from '@/assets/rostliny/05-kycelnice.jpg'
+import modrinImage from '@/assets/rostliny/06-modrin.jpg'
+import brizaImage from '@/assets/rostliny/07-briza.jpg'
 
 const plants = [
+  {
+    id: 'briza',
+    name: 'Bříza bělokorá',
+    short: 'Bříza',
+    latin: 'Betula pendula',
+    group: 'strom',
+    image: brizaImage,
+    summary: 'Strom s bílou kůrou, který v krajině vyroste mezi prvními. Její kůra chytne i mokrá, proto ji zná každý, kdo rozdělává oheň.',
+    facts: [
+      { label: 'Výška', text: 'až 25 m' },
+      { label: 'Kvete', text: 'duben až květen' },
+      { label: 'Kde roste', text: 'světlé lesy, paseky a výsypky, i na chudé kyselé půdě' }
+    ],
+    look: [
+      'Mladá kůra je hladká a hnědá, později zbělá a příčně se loupe. U starých stromů je dole tmavá a rozpukaná, vidíš to i na fotce.',
+      'Listy jsou trojúhelníkovité, protažené do špičky a na okraji dvojitě pilovité.',
+      'Tenké větve často visí dolů. Mladé větvičky jsou drsné od pryskyřičných bradavek, proto se jí říká i bříza bradavičnatá.',
+      'Podobná bříza pýřitá má mladé větvičky chlupaté a bez bradavek.'
+    ],
+    warning: 'V lese je zakázané stromy poškozovat, takže z živé břízy kůru neloupej a kmen nenavrtávej. Kůru posbírej z padlých kmenů.',
+    sections: [
+      {
+        title: 'Proč je v lese důležitá',
+        text: [
+          'Je to typický průkopník. Na pasece, spáleništi nebo výsypce vyroste mezi prvními, protože jí stačí i chudá půda a lehká semena roznese vítr. Potřebuje hlavně světlo, ve stínu brzy odumírá.',
+          'Pod ní pak dorůstají další stromy a bříza jim časem uvolní místo. Dožívá se nejvýš kolem 150 let.',
+          'Houbaři ji znají i odjinud. Žije v symbióze s kozákem březovým a křemenáčem březovým, takže se vyplatí dívat se pod ni.'
+        ]
+      },
+      {
+        title: 'K čemu je dobrá venku',
+        text: [
+          'Kůra obsahuje látky, díky kterým hoří i mokrá. Tenké blány chytnou snadno a drobné suché větvičky poslouží hned po nich.',
+          'Dřevo dobře hoří, ale rychle shoří. Vyrábí se z něj nábytek, překližka nebo kuchyňské náčiní.',
+          'Zahříváním kůry bez přístupu vzduchu vzniká březový dehet. Jako lepidlo ho používali už neandertálci.'
+        ]
+      },
+      {
+        title: 'Léčivé účinky',
+        text: [
+          'Z listů se tradičně vaří čaj na podporu močení při drobných potížích s močovými cestami. Evropská léková agentura ho uznává na základě dlouhého používání, klinických studií je málo.',
+          'Čaj není pro lidi s alergií na břízu nebo její pyl, ani pro ty, kdo musí kvůli vážně nemocnému srdci nebo ledvinám omezit pití. Březový pyl patří k nejčastějším jarním alergenům.',
+          'Na jaře v kmeni proudí míza, která obsahuje kolem jednoho procenta cukru. Pije se čerstvá, ale k jejímu získání se strom musí navrtat. V lese to bez souhlasu vlastníka nejde.'
+        ]
+      }
+    ],
+    links: [
+      { label: 'Oheň s březovou kůrou', icon: 'mdi-fire', href: 'https://www.youtube.com/watch?v=XSjKYrwxtWM' },
+      { label: 'Jak se les sám obnovuje', icon: 'mdi-sprout-outline', to: '/priroda/vzdelavani?otevrit=sukcese' }
+    ],
+    taxonomy: [
+      { label: 'Řád', text: 'bukotvaré (Fagales)' },
+      { label: 'Čeleď', text: 'břízovité (Betulaceae)' },
+      { label: 'Rod', text: 'bříza (Betula)' },
+      { label: 'Další názvy', text: 'bříza bradavičnatá, bříza bílá, Betula verrucosa' }
+    ],
+    videoId: '1JFpiGkdWcM'
+  },
+  {
+    id: 'modrin',
+    name: 'Modřín opadavý',
+    short: 'Modřín',
+    latin: 'Larix decidua',
+    group: 'strom',
+    image: modrinImage,
+    summary: 'Jehličnan, který na podzim zezlátne a jehličí shodí. Dřevo má pružné a velmi trvanlivé.',
+    facts: [
+      { label: 'Výška', text: '20–50 m' },
+      { label: 'Kvete', text: 'duben až květen' },
+      { label: 'Kde roste', text: 'světlé lesy a parky, u nás většinou vysazený' }
+    ],
+    look: [
+      'Jehlice jsou měkké, světle zelené a rostou ve svazečcích, nejčastěji po 30 až 50. Na mladých výhonech jsou po jedné.',
+      'Na podzim zezlátnou a opadají. V zimě proto modřín vypadá jako suchý strom, tak jako na fotce z března.',
+      'Šišky jsou malé, vejcovité, většinou do 4,5 cm, a na větvích vydrží i několik let. Na fotce jsou to ty tmavé tečky mezi větvičkami.',
+      'Borka je hrubá a rozpraskaná, zvenku šedavá, na řezu hnědočervená.',
+      'Podobný modřín japonský má mladé větvičky červenohnědé, opadavý žlutavé.'
+    ],
+    sections: [
+      {
+        title: 'Čím je zvláštní',
+        text: [
+          'Smrk, jedle i borovice si jehličí nechávají přes zimu. Modřín ho každý podzim shodí a na jaře mu naroste nové. Z našich původních jehličnanů to dělá jako jediný.',
+          'Má rád světlo a snese zimní mrazy i letní horka.'
+        ]
+      },
+      {
+        title: 'Je u nás doma?',
+        text: [
+          'Jen na malém kousku. Původní byl u nás pouze na východ od Hrubého Jeseníku, kde o něm píšou prameny už v 16. století. Všude jinde ho vysadili lidé.',
+          'U Habrůvky nedaleko Brna roste Troják, modřín se třemi kmeny. Patří k nejvyšším památným stromům v Česku.'
+        ]
+      },
+      {
+        title: 'K čemu je dobrý',
+        text: [
+          'Dřevo je poměrně tvrdé, pružné a velmi trvanlivé, většinou načervenalé s úzkou žlutavou bělí. Stavělo se z něj už ve středověku, dělaly se z něj sudy a kola. Dnes z něj je nábytek, obklady i stavební dřevo.',
+          'Cenná je i pryskyřice. Voní jinak než u ostatních našich jehličnanů a prodávala se pod názvem benátský terpentýn.'
+        ]
+      }
+    ],
+    links: [
+      { label: 'Poznávačka jehličnanů', icon: 'mdi-pine-tree', to: '/priroda/vzdelavani?otevrit=jehlicnany' }
+    ],
+    taxonomy: [
+      { label: 'Řád', text: 'borovicotvaré (Pinales)' },
+      { label: 'Čeleď', text: 'borovicovité (Pinaceae)' },
+      { label: 'Rod', text: 'modřín (Larix)' },
+      { label: 'Další název', text: 'modřín evropský' }
+    ],
+    videoId: 'WB0oci6w3CE'
+  },
   {
     id: 'kycelnice',
     name: 'Kyčelnice cibulkonosná',

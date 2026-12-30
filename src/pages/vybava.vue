@@ -332,6 +332,12 @@ export default {
               description: '',
               href: 'https://mltry.eu/hVrTC',
             },
+            {
+              id: 13,
+              title: 'Brašna Helikon Bushcraft Satchel – coyote',
+              description: 'Brašna přes rameno.',
+              href: 'https://go.dognet.com/?chid=ZbbXaOiD&url=https%3A%2F%2Fwww.bushcraftshop.cz%2Fbrasna-pres-rameno-helikon-bushcraft-satchel-coyote%2F',
+            },
           ]
         },
         {

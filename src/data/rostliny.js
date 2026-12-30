@@ -20,8 +20,124 @@ import akatImage from '@/assets/rostliny/04-akat.jpg'
 import kycelniceImage from '@/assets/rostliny/05-kycelnice.jpg'
 import modrinImage from '@/assets/rostliny/06-modrin.jpg'
 import brizaImage from '@/assets/rostliny/07-briza.jpg'
+import lipaImage from '@/assets/rostliny/08-lipa.jpg'
+import oskeruseImage from '@/assets/rostliny/09-oskeruse.jpg'
 
 const plants = [
+  {
+    id: 'oskeruse',
+    name: 'Jeřáb oskeruše',
+    short: 'Oskeruše',
+    latin: 'Sorbus domestica',
+    group: 'strom',
+    image: oskeruseImage,
+    summary: 'Vzácný ovocný strom z jižní Moravy a Českého středohoří. Plody vypadají jako malá jablíčka a dobré jsou, až když změknou.',
+    facts: [
+      { label: 'Výška', text: '8–20 m' },
+      { label: 'Kvete', text: 'květen až začátek června' },
+      { label: 'Kde roste', text: 'teplé kraje, nejčastěji osamoceně u vinic, na loukách a mezích' }
+    ],
+    look: [
+      'Plody jsou kulaté nebo hruškovité, většinou 2 až 4 cm velké. Bývají žlutozelené a na slunci mají červené líčko.',
+      'Listy jsou složené z 13 až 21 lístků a na okraji pilovité, podobně jako u obyčejného jeřábu. Ten má ale místo jablíček drobné červené jeřabiny.',
+      'Pupeny jsou špičaté a lepkavé.',
+      'Borka je mělce rozbrázděná a připomíná hrušeň.'
+    ],
+    warning: 'Řada starých oskeruší patří mezi památné stromy a ty se nesmí poškozovat. Nic z nich neřež ani nelámej. Když strom někomu patří, o plody si řekni.',
+    sections: [
+      {
+        title: 'Oskeruše z videa',
+        text: [
+          'Věstonická oskeruše roste mezi Pavlovem a Dolními Věstonicemi pod Pálavou. Je to památný strom, vysoký asi 17 metrů, s kmenem o obvodu 320 cm. Ochránci přírody jeho věk odhadují zhruba na 130 let.',
+          'Dřív stála nejspíš volně na kraji louky, les kolem ní vyrostl až potom. V dobrém roce dá až 500 kg ovoce a z jejích semen se pěstují mladé oskeruše pro Pálavu a okolí.'
+        ]
+      },
+      {
+        title: 'Proč je tak vzácná',
+        text: [
+          'Vzrostlých stromů u nás není ani 800, hlavně na Slovácku, Pálavě a v Českém středohoří. Plodit začíná až po 10 až 20 letech a některý rok neurodí skoro nic. Takže ji nahradily stromy, na které se tak dlouho nečeká.',
+          'Nejspíš není původní, botanici počítají s tím, že ji k nám lidé přivezli ve středověku. Jako druh ji zákon nechrání, chráněné jsou jen jednotlivé památné stromy.',
+          'Kdo ji zasadí, sází ji pro další generace. Dožívá se i stovek let. Nejmohutnější u nás je Adamcova oskeruše u Strážnice, má obvod kmene kolem 460 cm a odhadem 400 let.'
+        ]
+      },
+      {
+        title: 'K čemu je dobrá',
+        text: [
+          'Čerstvě utržené plody jsou tvrdé a trpké. Když je necháš uležet, změknou, zhnědnou a zesládnou. Chutnají pak trochu jako přezrálá hruška s kořeněným nádechem.',
+          'Dělá se z nich mošt, marmeláda a na Moravě hlavně oskerušovice, jedna z nejvzácnějších pálenek.',
+          'Dřevo je velmi tvrdé a pevné. Dřív se z něj dělaly vinařské lisy, i proto oskeruše rostly u vinic.'
+        ]
+      }
+    ],
+    links: [
+      { label: 'Poznávačka listnatých stromů', icon: 'mdi-tree', to: '/priroda/vzdelavani?otevrit=listnace' }
+    ],
+    taxonomy: [
+      { label: 'Řád', text: 'růžotvaré (Rosales)' },
+      { label: 'Čeleď', text: 'růžovité (Rosaceae)' },
+      { label: 'Rod', text: 'jeřáb (Sorbus)' },
+      { label: 'Další názvy', text: 'oskoruše, na Moravě oskoruša' }
+    ],
+    videoId: 'HozayN3hAUs'
+  },
+  {
+    id: 'lipa',
+    name: 'Lípa srdčitá a velkolistá',
+    short: 'Lípa',
+    latin: 'Tilia cordata, Tilia platyphyllos',
+    group: 'strom',
+    image: lipaImage,
+    summary: 'Náš národní strom. Když kvete, poznáš ji po vůni a bzučení včel. Měkké dřevo je dobré na první řezbování.',
+    facts: [
+      { label: 'Výška', text: '20–35 m' },
+      { label: 'Kvete', text: 'červen až červenec' },
+      { label: 'Kde roste', text: 'suťové a listnaté lesy, vysazená na návsích, v alejích a parcích' }
+    ],
+    look: [
+      'Listy jsou srdčité, na okraji pilovité a u řapíku trochu nesouměrné.',
+      'Žlutavé květy visí ve svazečcích na stopce, ze které vyrůstá světlý blanitý lístek. Na fotce je dobře vidět.',
+      'Lípa srdčitá má menší listy, asi 4 až 7 cm. Zespodu jsou šedozelené a mají v úhlech žilek rezavé chomáčky chlupů. Plody snadno rozmáčkneš v prstech.',
+      'Lípa velkolistá má listy 6 až 11 cm, zespodu zelené a s bělavými chomáčky. Kvete asi o dva týdny dřív a její žebernaté plody v prstech nerozmáčkneš.',
+      'Oba druhy se kříží, takže některé stromy přesně neurčíš. Nedívej se na listy z výmladků u paty kmene, ty vypadají jinak.'
+    ],
+    warning: 'Květy nesbírej u rušné silnice a nelámej kvůli nim větve. Ber je jen z lípy, kterou bezpečně poznáš.',
+    sections: [
+      {
+        title: 'Proč zrovna lípa',
+        text: [
+          'Jan Kollár ji už v roce 1824 ve Slávy dceři označil za strom Slovanů. V roce 1848 ji přijal i Slovanský sjezd v Praze, jako protějšek německého dubu.',
+          'Dožívá se stovek let a mezi památnými stromy je lip hodně. Klokočovské lípě na Vysočině se připisuje kolem tisíce let. Odhady věku se ale u starých stromů hodně liší.'
+        ]
+      },
+      {
+        title: 'K čemu je dobrá venku',
+        text: [
+          'Dřevo je měkké, lehké a dobře se řeže, proto ho mají rádi řezbáři. Na první lžíci nebo misku je to dobrá volba.',
+          'Pod borkou má pevné lýko. Dřív se z něj dělaly provazy a dokonce i boty.',
+          'Kvetoucí lípa dává včelám hodně nektaru, odtud je lipový med.'
+        ]
+      },
+      {
+        title: 'Lipový čaj',
+        text: [
+          'Suší se celé květenství i s blanitým lístkem, ve stínu a bez přihřívání. Hodí se květ z obou našich lip i z jejich křížence, ne z lípy stříbrné a americké.',
+          'Čaj se tradičně pije při nachlazení a mírném stresu. Evropská léková agentura ho uznává jen na základě dlouhého používání, ne klinických studií.',
+          'Na nachlazení ho nedoporučuje dětem do 4 let, na stres dětem do 12 let. Kvůli chybějícím údajům ho nedoporučuje ani v těhotenství a při kojení. Když nachlazení trvá déle než týden nebo přijde vysoká horečka či dušnost, zajdi k doktorovi.'
+        ]
+      }
+    ],
+    links: [
+      { label: 'Základy vyřezávání', icon: 'mdi-knife', href: 'https://www.youtube.com/watch?v=nifi5iS0GN4' },
+      { label: 'Poznávačka listnatých stromů', icon: 'mdi-tree', to: '/priroda/vzdelavani?otevrit=listnace' }
+    ],
+    taxonomy: [
+      { label: 'Řád', text: 'slézotvaré (Malvales)' },
+      { label: 'Čeleď', text: 'slézovité (Malvaceae)' },
+      { label: 'Rod', text: 'lípa (Tilia)' },
+      { label: 'Další názvy', text: 'lípa malolistá (srdčitá), lípa širolistá (velkolistá)' }
+    ],
+    videoId: 'cnMkdbEjEqs'
+  },
   {
     id: 'briza',
     name: 'Bříza bělokorá',

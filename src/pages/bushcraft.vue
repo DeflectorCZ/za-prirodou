@@ -399,7 +399,7 @@ export default {
             { label: 'Řež od sebe', text: 'prsty, dlaň ani stehno nesmí být v dráze čepele.' },
             { label: 'Drž odstup', text: 'než se rozmáchneš sekerou, zkontroluj, že kolem tebe nikdo není a nad hlavou nemáš větve.' },
             { label: 'Nabruš si ostří', text: 'tupý nůž potřebuje víc síly a snáz ti sklouzne.' },
-            { label: 'Vyber dřevo', text: 'na začátek je dobrá měkká lípa. Čerstvé dřevo se řeže líp, ale při rychlém schnutí praská.' },
+            { label: 'Vyber dřevo', text: 'na začátek je dobrá měkká lípa. Čerstvé dřevo se řeže líp, ale při rychlém schnutí praská.', link: { to: '/priroda/bylinky?otevrit=lipa', label: 'Jak poznáš lípu' } },
             { label: 'Pozor na jedovaté dřeviny', text: 'na misky, vařečky a lžíce nepoužívej třeba tis.' }
           ]
         },

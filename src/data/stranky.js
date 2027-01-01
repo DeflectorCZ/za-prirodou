@@ -83,9 +83,16 @@ const pages = [
     image: 'vychozi.jpg'
   },
   {
+    path: '/blog/05-voda',
+    title: 'Voda na vandru: kde ji brát a kdy upravit',
+    description: 'Kolik vody neseme v létě a v zimě, podle čeho poznáme dobrou studánku a kdy vodu filtrovat nebo převařit. Zkušenosti z vandrů.',
+    image: 'blog-05-voda.jpg',
+    article: true
+  },
+  {
     path: '/blog/04-zimnihamaka',
     title: 'Jak na zimní spaní v hamace',
-    description: 'Proč je v hamace větší zima než na zemi, jestli zvolit underquilt, nebo karimatku, a na co v zimě nezapomenout.',
+    description: 'Proč je v hamace větší zima než na zemi, jestli zvolit underquilt, nebo karimatku, a v čem v mrazu spíme my.',
     image: 'blog-04-zimnihamaka.jpg',
     article: true
   },

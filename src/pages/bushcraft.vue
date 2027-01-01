@@ -64,10 +64,11 @@
         <v-col v-for="area in areas" :key="area.title" cols="12" sm="6" md="4">
           <v-card
               class="area-card h-100"
-              :class="{ 'area-card--link': area.target }"
+              :class="{ 'area-card--link': area.target || area.to }"
               rounded="xl"
               elevation="3"
-              :link="Boolean(area.target)"
+              :to="area.to"
+              :link="Boolean(area.target || area.to)"
               :tabindex="area.target ? 0 : undefined"
               :role="area.target ? 'link' : undefined"
               @click="area.target && scrollTo(area.target)"
@@ -80,6 +81,9 @@
             <p class="area-text">{{ area.text }}</p>
             <p v-if="area.target" class="area-foot">
               <v-icon icon="mdi-play-circle" size="18" class="mr-1" />{{ videoCountLabel(area.target) }}
+            </p>
+            <p v-else-if="area.to" class="area-foot">
+              <v-icon icon="mdi-book-open-variant" size="18" class="mr-1" />Přečíst článek
             </p>
             <p v-else class="area-foot area-foot--muted">
               Video zatím není.
@@ -245,7 +249,7 @@ export default {
         { id: 'komunita', label: 'Komunita', icon: 'mdi-account-group' }
       ],
 
-      // Dlaždice "Hlavní oblasti". target = id sekce s videi, null = video zatím není.
+      // Dlaždice "Hlavní oblasti". target = id sekce s videi, to = odkaz na článek, obojí prázdné = video zatím není.
       // Počet videí na dlaždici se počítá sám.
       areas: [
         {
@@ -264,7 +268,8 @@ export default {
           icon: 'mdi-water',
           title: 'Voda',
           text: 'Hledání vody a její úprava: převaření, filtrace nebo chemická dezinfekce. Bez vody to v lese dlouho nejde.',
-          target: null
+          target: null,
+          to: '/blog/05-voda'
         },
         {
           icon: 'mdi-fish',

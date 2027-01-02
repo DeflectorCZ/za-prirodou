@@ -346,7 +346,7 @@ export default {
           id: 'vareni',
           icon: 'mdi-pot-steam',
           title: 'Vaření v lese',
-          lead: 'Maso na provizorním grilu, polévka z ešusu a buchta pečená na ohni.'
+          lead: 'Maso na provizorním grilu, polévka z ešusu, omeleta, kuře na paprice i buchta z ohně.'
         },
         {
           id: 'nouze',
@@ -616,6 +616,18 @@ export default {
           group: 'vareni',
           title: 'Vaření v lese ➠ Tradiční chlebová polévka',
           description: 'Skromné jídlo z ešusu. Chlebovku jsem do té doby nikdy nejedl, tak jsem ji zkusil uvařit rovnou v lese.'
+        },
+        {
+          id: 'HVsPpKfnSDY',
+          group: 'vareni',
+          title: 'Vaření v lese ➠ Vytuněná lesní omeleta',
+          description: 'Jednoduchá, ale výborná omeleta z pánvičky, připravená rovnou v lese :-)'
+        },
+        {
+          id: 'AwdzqHQxuHE',
+          group: 'vareni',
+          title: 'Vaření v lese ➠ Kuře na paprice za 20 minut',
+          description: 'Kuře s paprikou, smetanou a těstovinami pro dva. Chutí překvapí i ty, co milují guláš.'
         },
         {
           id: 'mfbK93alRY0',
